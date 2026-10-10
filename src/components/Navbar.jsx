@@ -6,11 +6,12 @@ import {
   Sun, 
   FileText,
   Terminal,
-  ExternalLink
+  ExternalLink,
+  Search
 } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon } from './SocialIcons';
 
-export default function Navbar({ theme, toggleTheme, onOpenResume, portfolioData }) {
+export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette, portfolioData }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -118,6 +119,17 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, portfolioData
             >
               <FileText size={15} />
               <span>Resume</span>
+            </button>
+
+            {/* Command Palette Trigger */}
+            <button
+              onClick={() => onOpenPalette(true)}
+              className="theme-toggle-btn"
+              style={{ width: 'auto', padding: '0 10px', gap: '6px', fontSize: '0.78rem', fontFamily: 'var(--font-mono)' }}
+              title="Quick Search & Commands (Ctrl + K)"
+            >
+              <Search size={15} color="var(--accent-cyan)" />
+              <kbd style={{ fontSize: '0.68rem', padding: '1px 5px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px' }}>⌘K</kbd>
             </button>
 
             {/* Theme Toggle */}

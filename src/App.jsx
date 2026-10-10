@@ -9,6 +9,7 @@ import InteractiveApiConsole from './components/InteractiveApiConsole';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import CommandPalette from './components/CommandPalette';
 import Toast from './components/Toast';
 import { portfolioData } from './data/portfolioData';
 import { ArrowUp } from 'lucide-react';
@@ -19,6 +20,7 @@ export default function App() {
     return localStorage.getItem('parth_portfolio_theme') || 'dark';
   });
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -57,6 +59,7 @@ export default function App() {
         theme={theme} 
         toggleTheme={toggleTheme} 
         onOpenResume={() => setIsResumeOpen(true)}
+        onOpenPalette={setIsPaletteOpen}
         portfolioData={portfolioData}
       />
 
@@ -66,6 +69,7 @@ export default function App() {
         <Hero 
           portfolioData={portfolioData} 
           onShowToast={showToast} 
+          onOpenPalette={() => setIsPaletteOpen(true)}
         />
 
         {/* About Section */}
@@ -83,7 +87,7 @@ export default function App() {
           portfolioData={portfolioData} 
         />
 
-        {/* Projects Section */}
+        {/* Projects Section (Unique Bento Grid & Interactive Simulators) */}
         <Projects 
           portfolioData={portfolioData} 
           onShowToast={showToast} 
@@ -115,6 +119,15 @@ export default function App() {
           onClose={() => setIsResumeOpen(false)} 
         />
       )}
+
+      {/* Quick Command Palette (Ctrl + K) */}
+      <CommandPalette
+        isOpen={isPaletteOpen}
+        onClose={setIsPaletteOpen}
+        portfolioData={portfolioData}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onShowToast={showToast}
+      />
 
       {/* Floating Back to Top Button */}
       {showScrollTop && (
