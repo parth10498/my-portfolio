@@ -19,9 +19,9 @@ export default function Hero({ portfolioData, onShowToast }) {
 
   const roles = [
     "Laravel Backend Developer",
+    "Works With Any Tech Stack (AI-Powered)",
     "REST API & Microservices Architect",
-    "MySQL & Database Query Optimizer",
-    "AI-Assisted Backend Engineer"
+    "MySQL & Database Query Optimizer"
   ];
 
   useEffect(() => {

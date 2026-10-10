@@ -82,13 +82,13 @@ export default function ProjectModal({ project, onClose, onShowToast }) {
             </div>
           </div>
 
-          {/* Key Features */}
+          {/* Key Deliverables & Responsibilities */}
           <h4 className="modal-section-title">
             <Layers size={18} color="var(--accent-cyan)" />
-            <span>Key Engineering Deliverables</span>
+            <span>Key Responsibilities & Deliverables</span>
           </h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
-            {project.features.map((feat, i) => (
+            {(project.whatIDid || project.features || []).map((feat, i) => (
               <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
                 <CheckCircle size={16} color="var(--accent-emerald)" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <span>{feat}</span>

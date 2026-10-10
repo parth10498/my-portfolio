@@ -93,89 +93,98 @@ export const portfolioData = {
     }
   ],
 
+  aiAdaptability: {
+    title: "Can Work With Any Tech Stack Using AI",
+    subtitle: "Core Laravel & PHP expertise with AI-accelerated adaptability across any language or framework.",
+    description: "Beyond my strong 3+ years foundation in Laravel, PHP, and MySQL, I actively use AI-assisted engineering tools (Claude, Google Antigravity) to rapidly adapt, prototype, and ship code in ANY technology stack or programming language (Python, FastAPI, Node.js, Flutter/Dart backend, Go, etc.). AI enables me to research faster, write clean idiomatic code in unfamiliar stacks, accelerate debugging, and deliver features with high velocity.",
+    capabilities: [
+      "Rapidly learn and build in any new programming language or framework",
+      "Accelerated prototyping, testing, and debugging using Claude & Google Antigravity",
+      "Fast API design and database modeling across multiple stacks",
+      "Seamless cross-technology feature delivery without compromising quality"
+    ]
+  },
+
   projects: [
     {
       id: "cms-system",
       title: "CMS (Content Management System)",
       category: "Enterprise System",
-      shortDescription: "Enterprise internal portal managing employee attendance, optimized database queries, and salary calculation modules.",
+      shortDescription: "Managed employee attendance, optimized database queries, and implemented salary calculation modules.",
       image: "/project_cms.jpg",
-      tags: ["Laravel", "MySQL", "Query Optimization", "HR & Payroll", "REST APIs"],
-      problem: "Handling large datasets of daily employee attendance and calculating multi-variable payroll components without latency bottlenecks.",
-      solution: "Engineered indexed SQL schemas, batch-processing routines for salary disbursements, and streamlined database queries for real-time reporting.",
-      features: [
-        "Automated employee attendance tracking with leave and overtime policies",
-        "Optimized database queries reducing monthly salary calculation runtimes",
-        "Role-specific payroll generation with exportable ledger reports",
-        "Clean REST endpoints for internal portal integration"
+      tags: ["Laravel", "MySQL", "Query Optimization", "Salary Modules", "Attendance System"],
+      whatIDid: [
+        "Managed employee attendance tracking workflows",
+        "Optimized database queries for faster reporting and data retrieval",
+        "Handled monthly salary and payroll modules"
       ],
+      problem: "Handling high volumes of attendance records and calculating complex monthly salaries without database slowdowns.",
+      solution: "Normalized attendance tables, added targeted MySQL indexes, and streamlined salary calculation logic.",
       architectureHighlights: [
-        "Database Indexing & Query Optimization",
-        "Batch Processing for Salary Modules",
-        "Strict Data Isolation & Integrity"
+        "Database Query Optimization",
+        "Salary & Payroll Modules",
+        "Employee Attendance Tracking"
       ]
     },
     {
       id: "admin-panel",
       title: "Admin Panel Development",
       category: "Security & RBAC",
-      shortDescription: "High-security administrative dashboards with granular Role-Based Access Control (RBAC), data security, and audit trails.",
+      shortDescription: "Developed secure dashboards with role-based access control, focusing on high performance and data security.",
       image: "/project_admin.jpg",
-      tags: ["Laravel", "RBAC", "Filament / Livewire", "MySQL", "Data Security"],
-      problem: "Multiple departments required restricted access to sensitive enterprise assets while maintaining effortless UI responsiveness.",
-      solution: "Implemented an enterprise-grade RBAC permission matrix supporting custom roles, middleware security barriers, and live activity monitoring.",
-      features: [
-        "Granular permission matrix across roles (Super Admin, Manager, Editor, Analyst, Viewer)",
-        "Audit trail logging for all administrative data modifications",
-        "Sub-second dashboard loading times with cached aggregate statistics",
-        "Token-based API authentication with strict policy gatekeepers"
+      tags: ["Laravel", "RBAC", "MySQL", "Filament / Livewire", "Data Security"],
+      whatIDid: [
+        "Developed administrative dashboards with role-based access control (RBAC)",
+        "Focused on high application performance and strict data security",
+        "Created protected views and granular permission gates for different roles"
       ],
+      problem: "Securing sensitive business data while giving different internal teams access to only their relevant modules.",
+      solution: "Engineered a robust role-based access control hierarchy with Laravel policies, secure middleware, and optimized dashboard queries.",
       architectureHighlights: [
-        "Middleware-level Permission Verification",
-        "Security-First Session & Token Management",
-        "Modular Admin Components with Filament/Livewire"
+        "Role-Based Access Control (RBAC)",
+        "Data Security & Protection",
+        "High Performance Dashboards"
       ]
     },
     {
       id: "ecommerce-backend",
-      title: "E-Commerce Backend Platform",
+      title: "E-Commerce Backend",
       category: "SaaS & FinTech",
-      shortDescription: "Scalable backend engine for product and order management, payment gateway integration, and multi-tier user role permissions.",
+      shortDescription: "Developed backend features and admin panel for product and order management, integrated payment gateways, and architected role-based permissions.",
       image: "/project_ecommerce.jpg",
-      tags: ["Laravel", "Payment Gateways", "MySQL", "Orders & Products", "RBAC"],
-      problem: "Managing high-concurrency order pipelines, maintaining inventory consistency during flash sales, and handling asynchronous payment gateway webhooks.",
-      solution: "Designed ACID-compliant transactional order workflows, integrated Stripe & PayPal webhooks with idempotency checks, and established a scalable multi-user permission model.",
-      features: [
-        "Product catalog with dynamic variants, stock tracking, and SKU management",
-        "End-to-end order processing pipeline (New -> Processing -> Packed -> Shipped)",
-        "Resilient payment gateway integrations (Stripe, PayPal) with webhook event verification",
-        "Multi-role administrative access for vendors, warehouse staff, and finance auditors"
+      tags: ["Laravel", "Payment Gateways", "MySQL", "Order Management", "RBAC"],
+      whatIDid: [
+        "Developed backend features and admin panel for product and order management",
+        "Integrated third-party payment gateways (Stripe, PayPal, etc.)",
+        "Architected a scalable role-based permission system supporting multiple user roles and access levels"
       ],
+      problem: "Coordinating multi-tier user permissions, order statuses, and reliable payment transaction processing.",
+      solution: "Built unified order lifecycle services, integrated webhook payment processors with verification, and architected multi-level permissions.",
       architectureHighlights: [
-        "Asynchronous Webhook Ingestion & Idempotency",
-        "Database Transactions for Inventory Integrity",
-        "Scalable Role-Based Access Control Architecture"
+        "Payment Gateway Integration",
+        "Product & Order Management",
+        "Multi-Tier Role Permissions"
       ]
     },
     {
       id: "dating-backend",
       title: "Dating Application Backend",
       category: "High Throughput & Real-Time",
-      shortDescription: "Real-time backend featuring profile handling algorithms, pairing logic, secure push notification dispatch, and ultra-fast queries.",
+      shortDescription: "Developed profile handling, match logic, and secure notification systems, with optimized database queries for speed.",
       image: "/project_dating.jpg",
-      tags: ["Laravel", "Matching Algorithm", "WebSockets / Notifications", "MySQL", "Query Optimization"],
-      problem: "Matching thousands of active users concurrently while ensuring immediate notification dispatch and zero query lag on profile queries.",
-      solution: "Constructed intelligent preference-matching query algorithms, optimized relational indexes, and deployed real-time notification dispatch mechanisms.",
-      features: [
-        "High-performance profile verification queue and matching algorithms",
-        "Real-time push notification system for instant match alerts and interactions",
-        "Aggressive database query optimization achieving sub-50ms query response times",
-        "Privacy-preserving user data encryption and secure API authentication"
+      tags: ["Laravel", "Match Logic", "Notifications", "MySQL", "Query Optimization"],
+      whatIDid: [
+        "Developed user profile handling and verification logic",
+        "Engineered intelligent user matching algorithms",
+        "Implemented secure real-time notification systems",
+        "Optimized database queries for improved performance and low latency"
       ],
+      problem: "Delivering instantaneous matchmaking calculations and notifications while maintaining sub-second database response times.",
+      solution: "Implemented efficient relational indexing, streamlined match queries, and built lightweight notification dispatch triggers.",
       architectureHighlights: [
-        "Algorithm Latency Optimization (avg < 60ms)",
-        "Push Notification & Event Broadcast Infrastructure",
-        "Advanced Composite Indexing on Profile Tables"
+        "Profile Handling & Match Logic",
+        "Secure Notification Systems",
+        "Database Query Optimization"
       ]
     }
   ],
