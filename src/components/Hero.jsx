@@ -98,7 +98,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                     <span className="status-dot-ping animate-ping"></span>
                     <span className="status-dot-solid"></span>
                   </span>
-                  <span>Open for Backend Roles • Gujarat / India / Remote</span>
+                  <span className="status-pill-text">Open for Backend Roles • Gujarat / India / Remote</span>
                 </div>
 
                 <span className="hero-tag-pill notice">
