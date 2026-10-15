@@ -44,7 +44,7 @@ export default function About({ portfolioData }) {
     <section id="about" className="section-wrapper">
       <div className="section-header">
         <div className="section-eyebrow">
-          <span>// 01. Background & Philosophy</span>
+          <span>01. Background & Philosophy</span>
         </div>
         <h2 className="section-title">
           Architecting Resilient <span className="gradient-text-laravel">Backend Systems</span>
@@ -66,7 +66,7 @@ export default function About({ portfolioData }) {
           </p>
           
           <p className="about-bio-text" style={{ marginBottom: '28px' }}>
-            Throughout my career across Kode Creators and Netizens Technologies, I have specialized in role-based access control (RBAC), payment gateway integrations (Razorpay, Stripe, Pine Labs, and IAP recurring subscriptions), and deep database query optimization. I harness AI-assisted engineering tools (Claude, Google Antigravity) to deliver validated features at maximum speed.
+            Throughout my career across Kode Creators, Netizens Technologies, and Codeverse Weenggs Solutions, I have focused on role-based access control (RBAC), payment gateway integrations (Razorpay, Stripe, Pine Labs, and IAP recurring subscriptions), and deep database query optimization. I harness AI-assisted engineering tools (Claude, Google Antigravity) to deliver validated features at maximum speed.
           </p>
 
           <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '16px', color: 'var(--text-primary)' }}>
@@ -171,18 +171,7 @@ export default function About({ portfolioData }) {
 
               {/* Pinnacle Endurance Goal: Ironman Triathlon */}
               {portfolioData.enduranceAndHobbies.ultimateGoal && (
-                <div style={{
-                  padding: '12px 16px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'linear-gradient(135deg, rgba(255, 45, 32, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%)',
-                  border: '1px solid rgba(255, 45, 32, 0.3)',
-                  marginBottom: '18px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '10px'
-                }}>
+                <div className="endurance-goal-banner">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{
                       width: '32px',

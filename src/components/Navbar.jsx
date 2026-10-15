@@ -64,10 +64,13 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
       <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="navbar-inner">
           <a href="#home" className="brand-logo" onClick={(e) => handleLinkClick(e, '#home')}>
-            <div className="brand-monogram">PC</div>
+            <div className="brand-monogram">
+              <span>PC</span>
+              <span className="brand-online-dot"></span>
+            </div>
             <div className="brand-text">
               <span className="brand-name">{portfolioData.personal.name}</span>
-              <span className="brand-tag">backend.dev</span>
+              <span className="brand-tag">BACKEND DEVELOPER</span>
             </div>
           </a>
 
@@ -89,11 +92,12 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
           {/* Nav Actions */}
           <div className="nav-actions">
             {/* Social Icons */}
+            {/* Social Icons (Desktop only - shown inside mobile drawer on small screens) */}
             <a
               href={portfolioData.personal.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-btn linkedin"
+              className="social-icon-btn linkedin desktop-only"
               aria-label="LinkedIn Profile"
               title="Connect on LinkedIn"
             >
@@ -104,7 +108,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
               href={portfolioData.personal.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-btn instagram"
+              className="social-icon-btn instagram desktop-only"
               aria-label="Instagram Profile"
               title="Follow on Instagram"
             >
@@ -115,7 +119,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
               href={portfolioData.personal.social.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-icon-btn whatsapp"
+              className="social-icon-btn whatsapp desktop-only"
               aria-label="WhatsApp Direct Chat"
               title="Chat on WhatsApp (+91 9712165616)"
               style={{ color: '#25D366' }}
@@ -123,20 +127,20 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
               <WhatsAppIcon size={18} />
             </a>
 
-            {/* Resume Button */}
+            {/* Resume Button (Desktop) */}
             <button
               onClick={onOpenResume}
-              className="btn btn-primary btn-sm nav-resume-btn"
+              className="btn btn-primary btn-sm nav-resume-btn desktop-only"
               title="View Resume"
             >
               <FileText size={15} />
               <span>Resume</span>
             </button>
 
-            {/* Command Palette Trigger */}
+            {/* Command Palette Trigger (Desktop) */}
             <button
               onClick={() => onOpenPalette(true)}
-              className="theme-toggle-btn"
+              className="theme-toggle-btn desktop-only"
               style={{ width: 'auto', padding: '0 10px', gap: '6px', fontSize: '0.78rem', fontFamily: 'var(--font-mono)' }}
               title="Quick Search & Commands (Ctrl + K)"
             >
@@ -168,28 +172,79 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
 
       {/* Mobile Drawer */}
       <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-        {navLinks.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            className={`mobile-nav-link ${activeSection === item.href.slice(1) ? 'active' : ''}`}
-            onClick={(e) => handleLinkClick(e, item.href)}
+        <div className="mobile-drawer-links">
+          {navLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={`mobile-nav-link ${activeSection === item.href.slice(1) ? 'active' : ''}`}
+              onClick={(e) => handleLinkClick(e, item.href)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="mobile-drawer-actions">
+          {/* Quick Search Trigger */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenPalette(true);
+            }}
+            className="btn btn-secondary btn-sm"
+            style={{ width: '100%', justifyContent: 'center' }}
           >
-            {item.label}
-          </a>
-        ))}
-        <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
+            <Search size={15} color="var(--accent-cyan)" />
+            <span>Search & Commands (⌘K)</span>
+          </button>
+
+          {/* View Resume Button */}
           <button
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenResume();
             }}
             className="btn btn-primary btn-sm"
-            style={{ width: '100%' }}
+            style={{ width: '100%', justifyContent: 'center' }}
           >
             <FileText size={16} />
             <span>View Resume</span>
           </button>
+
+          {/* Social Row in Mobile Drawer */}
+          <div className="mobile-drawer-socials">
+            <a
+              href={portfolioData.personal.social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-social-chip whatsapp"
+              title="Chat on WhatsApp"
+            >
+              <WhatsAppIcon size={16} />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href={portfolioData.personal.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-social-chip linkedin"
+              title="LinkedIn Profile"
+            >
+              <LinkedinIcon size={16} />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={portfolioData.personal.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-social-chip instagram"
+              title="Instagram"
+            >
+              <InstagramIcon size={16} />
+              <span>Instagram</span>
+            </a>
+          </div>
         </div>
       </div>
     </>

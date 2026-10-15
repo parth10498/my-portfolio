@@ -71,10 +71,10 @@ export default function Skills({ portfolioData }) {
     <section id="skills" className="section-wrapper">
       <div className="section-header">
         <div className="section-eyebrow">
-          <span>// 02. Skills & Capabilities</span>
+          <span>02. Skills & Capabilities</span>
         </div>
         <h2 className="section-title">
-          Technical Arsenal & <span className="gradient-text-cyan">Specialization</span>
+          Technical Arsenal & <span className="gradient-text-cyan">Core Stack</span>
         </h2>
         <p className="section-subtitle">
           Proven backend technologies, database architectures, and AI-accelerated workflows used in daily production environments.

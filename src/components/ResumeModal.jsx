@@ -40,7 +40,7 @@ export default function ResumeModal({ portfolioData, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
-        <div style={{ padding: '16px 24px', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-medium)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="resume-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--text-primary)' }}>
             <Briefcase size={18} color="var(--accent-laravel)" />
             <span>Curriculum Vitae • Parth Chaudhari</span>
@@ -66,10 +66,10 @@ export default function ResumeModal({ portfolioData, onClose }) {
         </div>
 
         {/* Resume Content Paper */}
-        <div style={{ padding: '40px', background: 'var(--bg-main)', color: 'var(--text-primary)', maxHeight: '78vh', overflowY: 'auto' }}>
+        <div className="resume-modal-body">
           {/* Header */}
           <div style={{ borderBottom: '2px solid var(--border-medium)', paddingBottom: '20px', marginBottom: '24px' }}>
-            <h2 style={{ fontSize: '2.2rem', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '4px' }}>
+            <h2 className="resume-name-title">
               {portfolioData.personal.name}
             </h2>
             <div style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--accent-laravel)', marginBottom: '12px' }}>
@@ -200,7 +200,7 @@ export default function ResumeModal({ portfolioData, onClose }) {
           </div>
 
           {/* Education & Core Competencies */}
-          <div style={{ display: 'grid', gridTemplateColumns: portfolioData.awards && portfolioData.awards.length > 0 ? '1fr 1fr' : '1fr', gap: '20px' }}>
+          <div className="resume-grid-columns" style={{ display: 'grid', gridTemplateColumns: portfolioData.awards && portfolioData.awards.length > 0 ? '1fr 1fr' : '1fr', gap: '20px' }}>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-cyan)', marginBottom: '10px' }}>
                 Education

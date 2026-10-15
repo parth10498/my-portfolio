@@ -57,7 +57,7 @@ export default function InteractiveApiConsole({ portfolioData, onShowToast }) {
       <div className="section-wrapper" style={{ paddingBottom: 0 }}>
         <div className="section-header">
           <div className="section-eyebrow">
-            <span>// 05. Live API Explorer</span>
+            <span>05. Live API Explorer</span>
           </div>
           <h2 className="section-title">
             Interactive <span className="gradient-text-cyan">Developer Console</span>

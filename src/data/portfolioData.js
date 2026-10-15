@@ -66,6 +66,22 @@ export const portfolioData = {
       technologies: ["Laravel", "PHP", "MySQL", "Razorpay", "Stripe", "Pine Labs", "IAP Purchases", "SaaS Architecture", "RESTful APIs", "Git"]
     },
     {
+      id: "codeverse",
+      company: "Codeverse Weenggs Solutions LLP",
+      role: "PHP | Laravel Developer",
+      location: "Surat, Gujarat",
+      period: "05/2022 – 01/2024",
+      isCurrent: false,
+      description: "Engineered robust web applications, internal business logic, database migrations, and REST APIs using Laravel and MySQL.",
+      achievements: [
+        "Built and maintained core web applications using Laravel, PHP, and MySQL with high reliability.",
+        "Optimized database schemas, indexing, and backend business logic for enterprise client portals.",
+        "Ensured strict security compliance, role authentication, and minimal application downtime.",
+        "Collaborated with cross-functional teams to deliver scalable features and integrated third-party services."
+      ],
+      technologies: ["Laravel", "PHP", "MySQL", "Bootstrap", "MVC Architecture", "Postman", "REST APIs"]
+    },
+    {
       id: "trainee",
       company: "Trainee - PHP & Laravel",
       role: "PHP & Laravel Trainee",
@@ -294,7 +310,7 @@ export const portfolioData = {
     {
       method: "GET",
       endpoint: "/api/v1/skills/backend",
-      description: "Inspect technical competencies & database specialization",
+      description: "Inspect technical competencies & database architecture",
       response: {
         status: 200,
         competencies: {
@@ -311,10 +327,11 @@ export const portfolioData = {
       description: "Retrieves verified employment track record",
       response: {
         status: 200,
-        total_companies: 2,
+        total_companies: 3,
         current_company: "Kode Creators (Laravel Developer, Vadodara)",
         past_companies: [
-          "Netizens Technologies (Software Engineer, Surat)"
+          "Netizens Technologies (Software Engineer, Surat)",
+          "Codeverse Weenggs Solutions LLP (PHP | Laravel Developer, Surat)"
         ]
       }
     }

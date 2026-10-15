@@ -240,7 +240,7 @@ export default function LocationMap() {
       <div className="section-header">
         <div className="section-tag">
           <Compass size={14} />
-          <span>// WORK MOBILITY & TARGET HUBS</span>
+          <span>WORK MOBILITY & TARGET HUBS</span>
         </div>
         <h2 className="section-title">
           Target Locations & <span className="gradient-text-cyan">Gujarat Tech Corridor</span>

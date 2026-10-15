@@ -51,7 +51,7 @@ export default function ProjectModal({ project, onClose, onShowToast }) {
             <span className="badge badge-cyan">{project.category}</span>
           </div>
 
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
+          <h3 className="modal-project-title">
             {project.title}
           </h3>
 
@@ -60,7 +60,7 @@ export default function ProjectModal({ project, onClose, onShowToast }) {
           </p>
 
           {/* Problem & Solution */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px', marginBottom: '24px' }}>
+          <div className="modal-challenge-grid">
             <div style={{ padding: '18px', background: 'rgba(255, 45, 32, 0.05)', border: '1px solid rgba(255, 45, 32, 0.2)', borderRadius: 'var(--radius-md)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, color: 'var(--accent-laravel)', marginBottom: '6px' }}>
                 <Cpu size={18} />

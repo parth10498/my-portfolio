@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  Terminal, 
-  CheckCircle2, 
-  Copy, 
-  Check, 
-  Sparkles, 
-  Layers, 
-  Database, 
-  ShieldCheck, 
+import {
+  ArrowRight,
+  Terminal,
+  CheckCircle2,
+  Copy,
+  Check,
+  Sparkles,
+  Layers,
+  Database,
+  ShieldCheck,
   Cpu,
   Zap,
   Activity,
   Code2
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './SocialIcons';
 
 export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
   const [copied, setCopied] = useState(false);
@@ -46,8 +46,8 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
   const copySampleJson = () => {
     const payload = stackMode === 'laravel' ? {
       mode: "Core Laravel Engine",
-      framework: "Laravel 11+ / PHP 8.x",
-      specialization: ["REST APIs", "Razorpay / Stripe / Pine Labs", "IAP Recurring", "MySQL Indexing"],
+      framework: "Laravel 11+ / PHP 8.3",
+      coreFocus: ["REST APIs", "Razorpay / Stripe / Pine Labs", "IAP Recurring", "MySQL Indexing"],
       database_tuning: "Sub-50ms queries & normalized schemas",
       status: "Available for production backend roles"
     } : {
@@ -72,91 +72,64 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
   return (
     <section id="home" className="hero-section">
       <div className="section-wrapper">
-        {/* HUD System Telemetry Bar */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '12px',
-          padding: '8px 18px',
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-full)',
-          marginBottom: '28px',
-          fontSize: '0.78rem',
-          fontFamily: 'var(--font-mono)',
-          color: 'var(--text-secondary)'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} className="animate-pulse"></span>
-            <span>BACKEND SYSTEM: <strong style={{ color: '#10B981' }}>OPERATIONAL</strong></span>
+        {/* Stitch Telemetry: HUD System Telemetry Bar */}
+        <div className="hero-telemetry-bar">
+          <div className="telemetry-item-status">
+            <span className="telemetry-dot-status animate-pulse"></span>
+            <span>BACKEND SYSTEM: <strong>OPERATIONAL</strong></span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <span>LATENCY: <strong style={{ color: 'var(--accent-cyan)' }}>14ms</strong></span>
-            <span>QUERY OPTIMIZATION: <strong style={{ color: 'var(--accent-laravel)' }}>INDEXED</strong></span>
-            <span>AI CAPABILITY: <strong style={{ color: '#F59E0B' }}>ANY STACK READY</strong></span>
+          <div className="telemetry-metrics-group">
+            <span className="telemetry-metric">LATENCY: <strong className="val-cyan">12ms</strong></span>
+            <span className="metric-dot">•</span>
+            <span className="telemetry-metric">QUERY: <strong className="val-emerald">INDEXED</strong></span>
+            <span className="metric-dot">•</span>
+            <span className="telemetry-metric">UPTIME: <strong className="val-laravel">99.98%</strong></span>
           </div>
         </div>
 
         <div className="hero-grid">
           {/* Left Column */}
           <div className="hero-text-col">
-            {/* Status & Mode Switcher Row */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '18px' }}>
-              <div className="hero-status-pill" style={{ marginBottom: 0 }}>
-                <span className="status-dot-wrapper">
-                  <span className="status-dot-ping animate-ping"></span>
-                  <span className="status-dot-solid"></span>
+            {/* Mobility & Notice Tags + Interactive Mode Switcher Row */}
+            <div className="hero-meta-row">
+              <div className="hero-tags-group">
+                <div className="hero-status-pill">
+                  <span className="status-dot-wrapper">
+                    <span className="status-dot-ping animate-ping"></span>
+                    <span className="status-dot-solid"></span>
+                  </span>
+                  <span>Open for Backend Roles • Gujarat / India / Remote</span>
+                </div>
+
+                <span className="hero-tag-pill notice">
+                  <span className="status-dot-notice"></span>
+                  <span>Notice: 15–30 Days</span>
                 </span>
-                <span>Open for Backend Roles • Gujarat, India</span>
+
+                <span className="hero-tag-pill exp">
+                  <span>3+ Years Professional Exp</span>
+                </span>
               </div>
 
               {/* Unique Interactive Mode Switcher */}
-              <div style={{ 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                background: 'rgba(0,0,0,0.4)', 
-                border: '1px solid var(--border-medium)', 
-                borderRadius: 'var(--radius-full)',
-                padding: '3px'
-              }}>
+              <div className="hero-mode-switcher">
                 <button
+                  type="button"
                   onClick={() => {
                     setStackMode('laravel');
                     onShowToast("Switched to Core Laravel Mode");
                   }}
-                  style={{
-                    padding: '4px 12px',
-                    borderRadius: 'var(--radius-full)',
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-mono)',
-                    color: stackMode === 'laravel' ? '#FFFFFF' : 'var(--text-muted)',
-                    background: stackMode === 'laravel' ? 'var(--gradient-laravel)' : 'transparent',
-                    transition: 'all 0.2s ease'
-                  }}
+                  className={`mode-btn ${stackMode === 'laravel' ? 'active-laravel' : ''}`}
                 >
                   Laravel Core
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setStackMode('ai');
                     onShowToast("Switched to AI Any-Stack Mode");
                   }}
-                  style={{
-                    padding: '4px 12px',
-                    borderRadius: 'var(--radius-full)',
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-mono)',
-                    color: stackMode === 'ai' ? '#FFFFFF' : 'var(--text-muted)',
-                    background: stackMode === 'ai' ? 'linear-gradient(135deg, var(--accent-cyan), var(--accent-violet))' : 'transparent',
-                    transition: 'all 0.2s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
+                  className={`mode-btn ${stackMode === 'ai' ? 'active-ai' : ''}`}
                 >
                   <Sparkles size={11} />
                   <span>AI Any-Stack</span>
@@ -171,7 +144,6 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
 
             {/* Dynamic Animated Role */}
             <div className="hero-role-rotator">
-              <span className="hero-role-prompt">&gt;</span>
               <span key={`${stackMode}-${activeRoleIndex}`} className="animate-pulse">
                 {activeRoles[activeRoleIndex]}
               </span>
@@ -181,7 +153,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
             <p className="hero-bio">
               {stackMode === 'laravel' ? (
                 <>
-                  Specialized in building mission-critical <strong>REST APIs, SaaS platforms, and admin dashboards</strong> using Laravel, PHP, and MySQL. Deep focus on <strong>database query optimization</strong> and payment integrations including <strong>Razorpay, Stripe, Pine Labs, and IAP recurring payments</strong>.
+                  Experienced in building mission-critical <strong>REST APIs, SaaS platforms, and admin dashboards</strong> using Laravel, PHP, and MySQL. Deep focus on <strong>database query optimization</strong> and payment integrations including <strong>Razorpay, Stripe, Pine Labs, and IAP recurring payments</strong>.
                 </>
               ) : (
                 <>
@@ -192,8 +164,8 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
 
             {/* Action Buttons */}
             <div className="hero-actions">
-              <button 
-                onClick={() => scrollTo('projects')} 
+              <button
+                onClick={() => scrollTo('projects')}
                 className="btn btn-primary"
                 id="hero-btn-projects"
               >
@@ -201,8 +173,8 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                 <ArrowRight size={18} />
               </button>
 
-              <button 
-                onClick={() => scrollTo('contact')} 
+              <button
+                onClick={() => scrollTo('contact')}
                 className="btn btn-secondary"
                 id="hero-btn-contact"
               >
@@ -220,38 +192,62 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                 <span>LinkedIn</span>
               </a>
 
-              <a
-                href={portfolioData.personal.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon-btn instagram"
-                title="Follow on Instagram (@jony_chaudhari10)"
-                id="hero-btn-instagram"
-              >
-                <InstagramIcon size={20} />
-              </a>
+              <div className="hero-social-row">
+                <a
+                  href={portfolioData.personal.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-icon-btn instagram"
+                  title="Follow on Instagram (@jony_chaudhari10)"
+                  id="hero-btn-instagram"
+                >
+                  <InstagramIcon size={20} />
+                </a>
 
-              <a
-                href={portfolioData.personal.social.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-icon-btn telegram"
-                title="Message on Telegram (@chaudhari_parth104)"
-                id="hero-btn-telegram"
-                style={{
-                  background: 'rgba(34, 158, 217, 0.1)',
-                  border: '1px solid rgba(34, 158, 217, 0.3)',
-                  color: '#229ED9',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '10px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all var(--transition-fast)'
-                }}
-              >
-                <TelegramIcon size={20} />
-              </a>
+                <a
+                  href={portfolioData.personal.social.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-icon-btn telegram"
+                  title="Message on Telegram (@chaudhari_parth104)"
+                  id="hero-btn-telegram"
+                  style={{
+                    background: 'rgba(34, 158, 217, 0.1)',
+                    border: '1px solid rgba(34, 158, 217, 0.3)',
+                    color: '#229ED9',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '10px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition: 'all var(--transition-fast)'
+                  }}
+                >
+                  <TelegramIcon size={20} />
+                </a>
+
+                <a
+                  href={portfolioData.personal.social.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-icon-btn whatsapp"
+                  title="Direct WhatsApp Chat (+91 97121 65616)"
+                  id="hero-btn-whatsapp"
+                  style={{
+                    background: 'rgba(37, 211, 102, 0.12)',
+                    border: '1px solid rgba(37, 211, 102, 0.35)',
+                    color: '#25D366',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '10px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition: 'all var(--transition-fast)'
+                  }}
+                >
+                  <WhatsAppIcon size={20} />
+                </a>
+              </div>
             </div>
 
             {/* Quick Stats Strip */}
@@ -271,17 +267,17 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
             {/* Avatar with Status HUD */}
             <div className="hero-avatar-card">
               <div className="hero-avatar-wrapper">
-                <img 
-                  src={portfolioData.personal.avatar} 
-                  alt="Parth Chaudhari - Laravel Developer" 
+                <img
+                  src={portfolioData.personal.avatar}
+                  alt="Parth Chaudhari - Laravel Developer"
                   className="hero-avatar-img"
                 />
-                
+
                 <div className="hero-avatar-badge">
                   <div className="hero-avatar-badge-text">
                     <span className="hero-avatar-badge-title">Parth Chaudhari</span>
                     <span className="hero-avatar-badge-sub">
-                      {stackMode === 'laravel' ? 'Laravel & MySQL Specialist' : 'AI Multi-Stack Engineer'}
+                      {stackMode === 'laravel' ? 'Laravel Developer' : 'AI Multi-Stack Engineer'}
                     </span>
                   </div>
                   <span className={`badge ${stackMode === 'laravel' ? 'badge-laravel' : 'badge-cyan'}`}>
@@ -301,11 +297,11 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                   <span className="terminal-dot green"></span>
                 </div>
                 <div className="terminal-title">
-                  {stackMode === 'laravel' ? 'artisan::laravel-runtime' : 'ai-engine::stack-adaptor'}
+                  {stackMode === 'laravel' ? 'artisan::system_monitor' : 'ai-engine::stack-adaptor'}
                 </div>
                 <div className="terminal-badge">
                   <Sparkles size={12} />
-                  <span>200 OK • 14ms</span>
+                  <span>{stackMode === 'laravel' ? 'PHP 8.3 • Laravel 11' : 'AI Active • 12ms'}</span>
                 </div>
               </div>
 
@@ -313,11 +309,11 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                 <div className="terminal-cmd">
                   <span style={{ color: stackMode === 'laravel' ? 'var(--accent-laravel)' : 'var(--accent-cyan)' }}>$</span>
                   <span>
-                    {stackMode === 'laravel' 
-                      ? 'php artisan route:list --path=api/v1' 
+                    {stackMode === 'laravel'
+                      ? 'php artisan dev:telemetry --verbose'
                       : 'ai-adapt --stack=any --prototype=active'}
                   </span>
-                  <button 
+                  <button
                     onClick={copySampleJson}
                     style={{ marginLeft: 'auto', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem' }}
                     title="Copy Payload"
@@ -333,7 +329,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                       <span className="json-key">&#123;</span><br />
                       &nbsp;&nbsp;<span className="json-key">"mode"</span>: <span className="json-string">"Core Laravel Engine"</span>,<br />
                       &nbsp;&nbsp;<span className="json-key">"framework"</span>: <span className="json-string">"Laravel 11+ / PHP 8.x"</span>,<br />
-                      &nbsp;&nbsp;<span className="json-key">"specialization"</span>: [<span className="json-string">"REST APIs"</span>, <span className="json-string">"Razorpay/Stripe/PineLabs"</span>, <span className="json-string">"IAP Recurring"</span>],<br />
+                      &nbsp;&nbsp;<span className="json-key">"core_focus"</span>: [<span className="json-string">"REST APIs"</span>, <span className="json-string">"Razorpay/Stripe/PineLabs"</span>, <span className="json-string">"IAP Recurring"</span>],<br />
                       &nbsp;&nbsp;<span className="json-key">"database_tuning"</span>: <span className="json-string">"Sub-50ms queries & normalized schemas"</span>,<br />
                       &nbsp;&nbsp;<span className="json-key">"status"</span>: <span className="json-string">"Ready for Production"</span><br />
                       <span className="json-key">&#125;</span>

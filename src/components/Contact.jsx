@@ -126,7 +126,7 @@ export default function Contact({ portfolioData, onShowToast }) {
     <section id="contact" className="section-wrapper">
       <div className="section-header">
         <div className="section-eyebrow">
-          <span>// 06. Initiation & Connectivity</span>
+          <span>06. Initiation & Connectivity</span>
         </div>
         <h2 className="section-title">
           Let's Build Something <span className="gradient-text-brand">Extraordinary</span>

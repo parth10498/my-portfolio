@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
   CheckCircle2, 
-  ArrowRight, 
   Layers, 
   Database,
   ShieldCheck,
   CreditCard,
   Heart
 } from 'lucide-react';
-import ProjectModal from './ProjectModal';
 
-export default function Projects({ portfolioData, onShowToast }) {
-  const [selectedProject, setSelectedProject] = useState(null);
+export default function Projects({ portfolioData }) {
   const { projects } = portfolioData;
 
   const projectIcons = {
@@ -25,7 +22,7 @@ export default function Projects({ portfolioData, onShowToast }) {
     <section id="projects" className="section-wrapper">
       <div className="section-header">
         <div className="section-eyebrow">
-          <span>// 04. Featured Projects</span>
+          <span>04. Featured Projects</span>
         </div>
         <h2 className="section-title">
           Featured <span className="gradient-text-laravel">Backend Projects</span>
@@ -36,11 +33,7 @@ export default function Projects({ portfolioData, onShowToast }) {
       </div>
 
       {/* Clean Projects Grid */}
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-        gap: '24px' 
-      }}>
+      <div className="projects-grid">
         {projects.map((project, index) => {
           const Icon = projectIcons[project.id] || Layers;
 
@@ -63,8 +56,8 @@ export default function Projects({ portfolioData, onShowToast }) {
                       width: '32px',
                       height: '32px',
                       borderRadius: 'var(--radius-sm)',
-                      background: 'rgba(255, 45, 32, 0.1)',
-                      border: '1px solid rgba(255, 45, 32, 0.25)',
+                      background: 'rgba(255, 85, 66, 0.12)',
+                      border: '1px solid rgba(255, 85, 66, 0.3)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -80,31 +73,32 @@ export default function Projects({ portfolioData, onShowToast }) {
                 </div>
 
                 {/* Project Title */}
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px' }}>
                   {project.title}
                 </h3>
 
                 {/* Short Description */}
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '20px' }}>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '18px' }}>
                   {project.shortDescription}
                 </p>
 
-                {/* Key Deliverables */}
-                <div style={{ marginBottom: '24px' }}>
+                {/* Key Deliverables Box */}
+                <div className="deliverables-box">
                   <h4 style={{ 
-                    fontSize: '0.76rem', 
+                    fontSize: '0.74rem', 
                     textTransform: 'uppercase', 
                     letterSpacing: '0.06em', 
-                    color: 'var(--text-muted)', 
+                    color: 'var(--accent-cyan)', 
                     marginBottom: '10px', 
-                    fontWeight: 700 
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-mono)' 
                   }}>
                     Key Deliverables:
                   </h4>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {(project.whatIDid || []).map((item, idx) => (
-                      <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.88rem' }}>
-                        <CheckCircle2 size={16} color="var(--accent-laravel)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                      <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.85rem' }}>
+                        <CheckCircle2 size={15} color="var(--accent-laravel)" style={{ flexShrink: 0, marginTop: '3px' }} />
                         <span style={{ color: 'var(--text-primary)' }}>{item}</span>
                       </li>
                     ))}
@@ -114,41 +108,21 @@ export default function Projects({ portfolioData, onShowToast }) {
 
               <div>
                 {/* Tech Stack Badges */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: 0 }}>
                   {project.tags.map((tag, tagIdx) => (
                     <span 
                       key={tagIdx} 
-                      className={tagIdx === 0 ? 'badge badge-laravel' : tagIdx === 1 ? 'badge badge-cyan' : 'badge'}
-                      style={tagIdx > 1 ? { background: 'rgba(255, 255, 255, 0.05)', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' } : {}}
+                      className={`badge ${tagIdx === 0 ? 'badge-laravel' : tagIdx === 1 ? 'badge-cyan' : ''}`}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-
-                {/* View Details Button */}
-                <button
-                  onClick={() => setSelectedProject(project)}
-                  className="btn btn-secondary btn-sm"
-                  style={{ width: '100%' }}
-                >
-                  <span>View Details</span>
-                  <ArrowRight size={14} />
-                </button>
               </div>
             </div>
           );
         })}
       </div>
-
-      {/* Detail Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onShowToast={onShowToast}
-        />
-      )}
     </section>
   );
 }

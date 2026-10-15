@@ -3,45 +3,48 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette - Deep Obsidian Tech */
-  --bg-main: #06090F;
-  --bg-surface: #0B101B;
-  --bg-surface-elevated: #111827;
-  --bg-card: rgba(13, 20, 34, 0.75);
-  --bg-card-hover: rgba(18, 28, 48, 0.88);
-  --bg-glass: rgba(11, 17, 30, 0.65);
-  --bg-glass-strong: rgba(7, 11, 20, 0.94);
-  --bg-input: rgba(9, 14, 25, 0.95);
+  /* Stitch Redesign - Laravel Artisan Dark Tokens */
+  --bg-main: #0F131C;
+  --bg-surface: #0A0E17;
+  --bg-surface-elevated: #181B25;
+  --bg-surface-high: #262A34;
+  --bg-surface-highest: #31353F;
+  --bg-card: #181B25;
+  --bg-card-hover: #1C1F29;
+  --bg-glass: rgba(24, 27, 37, 0.85);
+  --bg-glass-strong: rgba(15, 19, 28, 0.94);
+  --bg-input: #10141E;
   
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-medium: rgba(255, 255, 255, 0.12);
-  --border-highlight: rgba(6, 182, 212, 0.4);
-  --border-glow: rgba(255, 45, 32, 0.35);
+  --border-highlight: rgba(123, 208, 255, 0.35);
+  --border-glow: rgba(255, 85, 66, 0.45);
 
-  --text-primary: #F8FAFC;
+  --text-primary: #DFE2EF;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
   --text-dim: #475569;
 
-  /* Accents */
-  --accent-laravel: #FF2D20;
-  --accent-laravel-glow: rgba(255, 45, 32, 0.35);
-  --accent-cyan: #06B6D4;
-  --accent-cyan-glow: rgba(6, 182, 212, 0.3);
-  --accent-emerald: #10B981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.25);
-  --accent-violet: #8B5CF6;
+  /* Accents from Stitch */
+  --accent-laravel: #FF5542;
+  --accent-laravel-glow: rgba(255, 85, 66, 0.45);
+  --accent-cyan: #7BD0FF;
+  --accent-cyan-glow: rgba(123, 208, 255, 0.35);
+  --accent-emerald: #4EDEA3;
+  --accent-emerald-glow: rgba(78, 222, 163, 0.3);
+  --accent-violet: #A78BFA;
   --accent-amber: #F59E0B;
 
-  /* Gradients */
-  --gradient-cyber: linear-gradient(135deg, #FF2D20 0%, #F43F5E 35%, #8B5CF6 70%, #06B6D4 100%);
-  --gradient-laravel: linear-gradient(135deg, #FF2D20 0%, #E11D48 100%);
-  --gradient-cyan: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
-  --gradient-emerald: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  /* Gradients from Stitch */
+  --gradient-brand: linear-gradient(135deg, #FF4D3B 0%, #FF7C6B 50%, #FFD27C 100%);
+  --gradient-cyber: linear-gradient(135deg, #FF5542 0%, #FF7C6B 35%, #7BD0FF 70%, #4EDEA3 100%);
+  --gradient-laravel: linear-gradient(135deg, #FF5542 0%, #E11D48 100%);
+  --gradient-cyan: linear-gradient(135deg, #7BD0FF 0%, #00A6E0 100%);
+  --gradient-emerald: linear-gradient(135deg, #4EDEA3 0%, #00A572 100%);
   --gradient-bento: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.005) 100%);
 
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Radii */
@@ -62,23 +65,39 @@
   --bg-main: #F4F6F9;
   --bg-surface: #E8EEF5;
   --bg-surface-elevated: #FFFFFF;
-  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.94);
   --bg-card-hover: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.8);
-  --bg-glass-strong: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass-strong: rgba(255, 255, 255, 0.98);
   --bg-input: #FFFFFF;
 
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-medium: rgba(0, 0, 0, 0.14);
-  --border-highlight: rgba(6, 182, 212, 0.6);
-  --border-glow: rgba(255, 45, 32, 0.4);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-medium: rgba(15, 23, 42, 0.14);
+  --border-highlight: rgba(2, 132, 199, 0.5);
+  --border-glow: rgba(225, 29, 72, 0.35);
 
   --text-primary: #0A0F1D;
   --text-secondary: #334155;
   --text-muted: #64748B;
   --text-dim: #94A3B8;
 
-  --gradient-bento: linear-gradient(145deg, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.03) 100%);
+  /* High Contrast Accents for Light Theme */
+  --accent-laravel: #E11D48;
+  --accent-laravel-glow: rgba(225, 29, 72, 0.25);
+  --accent-cyan: #0284C7;
+  --accent-cyan-glow: rgba(2, 132, 199, 0.25);
+  --accent-emerald: #059669;
+  --accent-emerald-glow: rgba(5, 150, 105, 0.25);
+  --accent-violet: #7C3AED;
+  --accent-amber: #D97706;
+
+  /* High Contrast Gradients for Light Theme */
+  --gradient-brand: linear-gradient(135deg, #E11D48 0%, #EA580C 50%, #D97706 100%);
+  --gradient-cyber: linear-gradient(135deg, #E11D48 0%, #EA580C 35%, #0284C7 70%, #059669 100%);
+  --gradient-laravel: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+  --gradient-cyan: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  --gradient-emerald: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --gradient-bento: linear-gradient(145deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.04) 100%);
 }
 
 /* Base Reset & Grid Overlay */
@@ -241,7 +260,7 @@ img {
 
 /* Gradients */
 .gradient-text-brand {
-  background: var(--gradient-cyber);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -375,6 +394,43 @@ img {
   background: rgba(139, 92, 246, 0.12);
   color: #A78BFA;
   border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+/* Light Theme Badges & Section Eyebrow Overrides */
+[data-theme="light"] .badge {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .badge-laravel {
+  background: rgba(225, 29, 72, 0.08);
+  color: #BE123C;
+  border-color: rgba(225, 29, 72, 0.3);
+}
+
+[data-theme="light"] .badge-cyan {
+  background: rgba(2, 132, 199, 0.08);
+  color: #0369A1;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+[data-theme="light"] .badge-emerald {
+  background: rgba(5, 150, 105, 0.08);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+[data-theme="light"] .badge-violet {
+  background: rgba(124, 58, 237, 0.08);
+  color: #6D28D9;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+[data-theme="light"] .section-eyebrow {
+  color: #0284C7;
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.28);
 }
 
 /* Micro Animations */

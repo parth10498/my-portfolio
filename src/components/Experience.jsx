@@ -13,7 +13,7 @@ export default function Experience({ portfolioData }) {
     <section id="experience" className="section-wrapper">
       <div className="section-header">
         <div className="section-eyebrow">
-          <span>// 03. Professional Journey</span>
+          <span>03. Professional Journey</span>
         </div>
         <h2 className="section-title">
           Engineering <span className="gradient-text-brand">Work Experience</span>
@@ -34,7 +34,14 @@ export default function Experience({ portfolioData }) {
             <div className="glass-card timeline-card">
               <div className="exp-header">
                 <div className="exp-role-company">
-                  <h3 className="exp-role">{job.role}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <h3 className="exp-role">{job.role}</h3>
+                    {job.isCurrent && (
+                      <span className="badge badge-emerald" style={{ fontSize: '0.7rem', padding: '2px 8px' }}>
+                        Active Role
+                      </span>
+                    )}
+                  </div>
                   <span className="exp-company">{job.company}</span>
                 </div>
 
