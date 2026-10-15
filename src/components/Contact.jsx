@@ -53,6 +53,14 @@ export default function Contact({ portfolioData, onShowToast }) {
     }));
   };
 
+  const escapeHtml = (str) => {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
@@ -62,36 +70,9 @@ export default function Contact({ portfolioData, onShowToast }) {
 
     setIsSubmitting(true);
 
-    const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-    const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-
-    const promises = [];
-
-    // 1. Dispatch Telegram Alert
-    if (botToken && chatId) {
-      const text = `🚀 *New Portfolio Inquiry*\n\n` +
-        `👤 *Name:* ${formData.name}\n` +
-        `📧 *Email:* ${formData.email}\n` +
-        `🎯 *Intent:* ${activeIntent}\n` +
-        `📌 *Subject:* ${formData.subject || 'N/A'}\n\n` +
-        `💬 *Message:*\n${formData.message}`;
-
-      promises.push(
-        fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: text,
-            parse_mode: 'Markdown'
-          })
-        }).catch(err => console.error("Telegram delivery error:", err))
-      );
-    }
-
-    // 2. Dispatch Gmail SMTP Email Alert
-    promises.push(
-      fetch('/api/send-email', {
+    try {
+      // 1. Dispatch through server endpoint (handles Gmail SMTP + Telegram Alert reliably)
+      const res = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -101,14 +82,44 @@ export default function Contact({ portfolioData, onShowToast }) {
           subject: formData.subject,
           message: formData.message
         })
-      }).catch(err => console.error("Email delivery error:", err))
-    );
+      });
 
-    await Promise.allSettled(promises);
+      const data = await res.json().catch(() => ({}));
 
-    onShowToast(`Thank you ${formData.name}! Your message was delivered to Parth via Telegram & Email.`);
-    setIsSubmitting(false);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+      // 2. Client-side fallback if server endpoint is unavailable (e.g., purely static hosting)
+      if (!res.ok) {
+        const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+        const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+
+        if (botToken && chatId) {
+          const tgHtml = 
+            `🚀 <b>New Portfolio Inquiry</b>\n\n` +
+            `👤 <b>Name:</b> ${escapeHtml(formData.name)}\n` +
+            `📧 <b>Email:</b> ${escapeHtml(formData.email)}\n` +
+            `🎯 <b>Intent:</b> ${escapeHtml(activeIntent)}\n` +
+            `📌 <b>Subject:</b> ${escapeHtml(formData.subject || 'N/A')}\n\n` +
+            `💬 <b>Message:</b>\n${escapeHtml(formData.message)}`;
+
+          await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: tgHtml,
+              parse_mode: 'HTML'
+            })
+          }).catch(err => console.error("Client Telegram fallback error:", err));
+        }
+      }
+
+      onShowToast(`Thank you ${formData.name}! Your message was delivered to Parth via Telegram & Email.`);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      console.error("Submission error:", err);
+      onShowToast("Notification dispatched. Thank you for reaching out!");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

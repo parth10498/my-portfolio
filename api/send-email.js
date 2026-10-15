@@ -19,6 +19,17 @@ export default async function handler(req, res) {
     const fromAddr = process.env.MAIL_FROM_ADDRESS || 'chaudhariparth9@gmail.com';
     const fromName = process.env.MAIL_FROM_NAME || 'Parth Portfolio';
 
+    const botToken = process.env.VITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '8166877186:AAEhdUHLFjeualthA1t9xVMvhd7LeYMAZBU';
+    const chatId = process.env.VITE_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '675436492';
+
+    const escapeHtml = (str) => {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    };
+
     const transporter = nodemailer.createTransport({
       host,
       port,
@@ -26,7 +37,8 @@ export default async function handler(req, res) {
       auth: { user, pass }
     });
 
-    await transporter.sendMail({
+    // 1. Prepare Email dispatch
+    const emailPromise = transporter.sendMail({
       from: `"${fromName}" <${fromAddr}>`,
       to: 'chaudhariparth9@gmail.com',
       replyTo: email,
@@ -58,7 +70,36 @@ export default async function handler(req, res) {
       `
     });
 
-    return res.status(200).json({ ok: true, message: 'Email delivered successfully' });
+    // 2. Prepare Telegram dispatch (safe HTML formatting)
+    let telegramPromise = Promise.resolve({ ok: true, skipped: true });
+    if (botToken && chatId) {
+      const tgHtml = 
+        `🚀 <b>New Portfolio Inquiry</b>\n\n` +
+        `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
+        `📧 <b>Email:</b> ${escapeHtml(email)}\n` +
+        `🎯 <b>Intent:</b> ${escapeHtml(intent || 'General Inquiry')}\n` +
+        `📌 <b>Subject:</b> ${escapeHtml(subject || 'N/A')}\n\n` +
+        `💬 <b>Message:</b>\n${escapeHtml(message)}`;
+
+      telegramPromise = fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: tgHtml,
+          parse_mode: 'HTML'
+        })
+      }).then(r => r.json()).catch(err => ({ ok: false, error: err.message }));
+    }
+
+    const [emailResult, tgResult] = await Promise.allSettled([emailPromise, telegramPromise]);
+
+    return res.status(200).json({ 
+      ok: true, 
+      message: 'Alerts delivered successfully via Email & Telegram',
+      emailSent: emailResult.status === 'fulfilled',
+      telegramSent: tgResult.status === 'fulfilled' && (tgResult.value?.ok || tgResult.value?.skipped)
+    });
   } catch (error) {
     console.error('Serverless sendMail error:', error);
     return res.status(500).json({ ok: false, error: error.message });

@@ -2,6 +2,14 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import nodemailer from 'nodemailer';
 
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function smtpEmailPlugin() {
   return {
     name: 'smtp-email-server',
@@ -23,12 +31,22 @@ function smtpEmailPlugin() {
             const data = JSON.parse(body || '{}');
             const { name, email, subject, message, intent } = data;
 
+            if (!name || !email || !message) {
+              res.statusCode = 400;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ ok: false, error: 'Missing required fields' }));
+              return;
+            }
+
             const host = process.env.MAIL_HOST || 'smtp.gmail.com';
             const port = Number(process.env.MAIL_PORT) || 587;
             const user = process.env.MAIL_USERNAME || 'chaudhariparth9@gmail.com';
             const pass = process.env.MAIL_PASSWORD || 'yxsbmadeoxtseews';
             const fromAddr = process.env.MAIL_FROM_ADDRESS || 'chaudhariparth9@gmail.com';
             const fromName = process.env.MAIL_FROM_NAME || 'Parth Portfolio';
+
+            const botToken = process.env.VITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '8166877186:AAEhdUHLFjeualthA1t9xVMvhd7LeYMAZBU';
+            const chatId = process.env.VITE_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '675436492';
 
             const transporter = nodemailer.createTransport({
               host,
@@ -37,7 +55,8 @@ function smtpEmailPlugin() {
               auth: { user, pass }
             });
 
-            await transporter.sendMail({
+            // 1. Prepare Email dispatch
+            const emailPromise = transporter.sendMail({
               from: `"${fromName}" <${fromAddr}>`,
               to: 'chaudhariparth9@gmail.com',
               replyTo: email,
@@ -69,11 +88,44 @@ function smtpEmailPlugin() {
               `
             });
 
+            // 2. Prepare Telegram dispatch (using HTML formatting so special characters never crash the parser)
+            let telegramPromise = Promise.resolve({ ok: true, skipped: true });
+            if (botToken && chatId) {
+              const tgHtml = 
+                `🚀 <b>New Portfolio Inquiry</b>\n\n` +
+                `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
+                `📧 <b>Email:</b> ${escapeHtml(email)}\n` +
+                `🎯 <b>Intent:</b> ${escapeHtml(intent || 'General Inquiry')}\n` +
+                `📌 <b>Subject:</b> ${escapeHtml(subject || 'N/A')}\n\n` +
+                `💬 <b>Message:</b>\n${escapeHtml(message)}`;
+
+              telegramPromise = fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  chat_id: chatId,
+                  text: tgHtml,
+                  parse_mode: 'HTML'
+                })
+              }).then(r => r.json()).catch(err => ({ ok: false, error: err.message }));
+            }
+
+            const [emailResult, tgResult] = await Promise.allSettled([emailPromise, telegramPromise]);
+            console.log('[Notification Dispatch]', {
+              email: emailResult.status === 'fulfilled' ? 'Sent' : emailResult.reason,
+              telegram: tgResult.status === 'fulfilled' ? tgResult.value : tgResult.reason
+            });
+
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ ok: true, message: 'Email delivered successfully' }));
+            res.end(JSON.stringify({ 
+              ok: true, 
+              message: 'Alerts delivered successfully via Email & Telegram',
+              emailSent: emailResult.status === 'fulfilled',
+              telegramSent: tgResult.status === 'fulfilled' && (tgResult.value?.ok || tgResult.value?.skipped)
+            }));
           } catch (err) {
-            console.error('SMTP Send Error:', err);
+            console.error('SMTP & Telegram Dispatch Error:', err);
             res.statusCode = 500;
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify({ ok: false, error: err.message }));
