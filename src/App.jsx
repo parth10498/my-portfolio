@@ -14,9 +14,11 @@ import Toast from './components/Toast';
 import { portfolioData } from './data/portfolioData';
 import { ArrowUp } from 'lucide-react';
 import { WhatsAppIcon } from './components/SocialIcons';
+import { useVisitorTracker } from './hooks/useVisitorTracker';
 import './App.css';
 
 export default function App() {
+  const { visitorCount } = useVisitorTracker();
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('parth_portfolio_theme') || 'dark';
   });
@@ -108,6 +110,7 @@ export default function App() {
       <Footer 
         portfolioData={portfolioData} 
         onScrollTop={scrollToTop} 
+        visitorCount={visitorCount}
       />
 
       {/* Printable / Viewable Resume Modal */}

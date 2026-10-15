@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './SocialIcons';
 
-export default function Footer({ portfolioData, onScrollTop }) {
+export default function Footer({ portfolioData, onScrollTop, visitorCount }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -97,7 +97,13 @@ export default function Footer({ portfolioData, onScrollTop }) {
           <div>
             &copy; {currentYear} {portfolioData.personal.name}. All rights reserved.
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+            {visitorCount && (
+              <div className="visitor-badge" title="Total unique portfolio visits tracked">
+                <span className="visitor-pulse-dot" />
+                <span>{Number(visitorCount).toLocaleString()} Visits</span>
+              </div>
+            )}
             <span>Engineered with React.js &amp; Senior Backend Precision</span>
           </div>
         </div>

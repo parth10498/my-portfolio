@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import nodemailer from 'nodemailer';
+import trackVisitorHandler from './api/track-visitor.js';
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -126,6 +127,47 @@ function smtpEmailPlugin() {
             }));
           } catch (err) {
             console.error('SMTP & Telegram Dispatch Error:', err);
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: false, error: err.message }));
+          }
+        });
+      });
+
+      server.middlewares.use('/api/track-visitor', (req, res) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405;
+          res.end(JSON.stringify({ error: 'Method not allowed' }));
+          return;
+        }
+
+        let body = '';
+        req.on('data', chunk => {
+          body += chunk.toString();
+        });
+
+        req.on('end', async () => {
+          try {
+            const data = JSON.parse(body || '{}');
+            const parsedReq = {
+              method: req.method,
+              headers: req.headers,
+              socket: req.socket,
+              body: data
+            };
+            const parsedRes = {
+              status(code) {
+                res.statusCode = code;
+                return this;
+              },
+              json(payload) {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify(payload));
+              }
+            };
+            await trackVisitorHandler(parsedReq, parsedRes);
+          } catch (err) {
+            console.error('Vite /api/track-visitor error:', err);
             res.statusCode = 500;
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify({ ok: false, error: err.message }));
