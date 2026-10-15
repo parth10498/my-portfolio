@@ -194,13 +194,13 @@ export default function ResumeModal({ portfolioData, onClose }) {
               </div>
               <div>
                 <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '2px' }}>Backend Concepts</strong>
-                <span style={{ color: 'var(--text-secondary)' }}>RESTful APIs, RBAC Auth, Payment Gateways, MVC</span>
+                <span style={{ color: 'var(--text-secondary)' }}>RESTful APIs, RBAC Auth, Payment Gateways (Razorpay, Stripe, Pine Labs, IAP Recurring), MVC</span>
               </div>
             </div>
           </div>
 
-          {/* Education & Awards */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          {/* Education & Core Competencies */}
+          <div style={{ display: 'grid', gridTemplateColumns: portfolioData.awards && portfolioData.awards.length > 0 ? '1fr 1fr' : '1fr', gap: '20px' }}>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-cyan)', marginBottom: '10px' }}>
                 Education
@@ -216,18 +216,20 @@ export default function ResumeModal({ portfolioData, onClose }) {
               ))}
             </div>
 
-            <div>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-cyan)', marginBottom: '10px' }}>
-                Awards & Recognition
-              </h3>
-              {portfolioData.awards.map((a, idx) => (
-                <div key={idx} style={{ fontSize: '0.86rem' }}>
-                  <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{a.title} ({a.year})</div>
-                  <div style={{ color: '#F59E0B' }}>{a.organization}</div>
-                  <div style={{ color: 'var(--text-secondary)', marginTop: '4px' }}>{a.description}</div>
-                </div>
-              ))}
-            </div>
+            {portfolioData.awards && portfolioData.awards.length > 0 && (
+              <div>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-cyan)', marginBottom: '10px' }}>
+                  Awards & Recognition
+                </h3>
+                {portfolioData.awards.map((a, idx) => (
+                  <div key={idx} style={{ fontSize: '0.86rem' }}>
+                    <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{a.title} ({a.year})</div>
+                    <div style={{ color: '#F59E0B' }}>{a.organization}</div>
+                    <div style={{ color: 'var(--text-secondary)', marginTop: '4px' }}>{a.description}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

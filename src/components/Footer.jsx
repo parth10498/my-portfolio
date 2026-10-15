@@ -5,7 +5,7 @@ import {
   Heart,
   Code2
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
 
 export default function Footer({ portfolioData, onScrollTop }) {
   const currentYear = new Date().getFullYear();
@@ -37,6 +37,17 @@ export default function Footer({ portfolioData, onScrollTop }) {
               title="Connect on LinkedIn"
             >
               <LinkedinIcon size={18} />
+            </a>
+
+            <a
+              href={portfolioData.personal.social.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn telegram"
+              aria-label="Telegram"
+              title="Message on Telegram (@chaudhari_parth104)"
+            >
+              <TelegramIcon size={18} />
             </a>
 
             <a

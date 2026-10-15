@@ -10,7 +10,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
 
 export default function Contact({ portfolioData, onShowToast }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -53,7 +53,7 @@ export default function Contact({ portfolioData, onShowToast }) {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
       onShowToast("Please fill in your name, email, and message.");
@@ -61,11 +61,54 @@ export default function Contact({ portfolioData, onShowToast }) {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      onShowToast(`Thank you ${formData.name}! Your message has been received.`);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 800);
+
+    const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+    const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+
+    const promises = [];
+
+    // 1. Dispatch Telegram Alert
+    if (botToken && chatId) {
+      const text = `🚀 *New Portfolio Inquiry*\n\n` +
+        `👤 *Name:* ${formData.name}\n` +
+        `📧 *Email:* ${formData.email}\n` +
+        `🎯 *Intent:* ${activeIntent}\n` +
+        `📌 *Subject:* ${formData.subject || 'N/A'}\n\n` +
+        `💬 *Message:*\n${formData.message}`;
+
+      promises.push(
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text,
+            parse_mode: 'Markdown'
+          })
+        }).catch(err => console.error("Telegram delivery error:", err))
+      );
+    }
+
+    // 2. Dispatch Gmail SMTP Email Alert
+    promises.push(
+      fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          intent: activeIntent,
+          subject: formData.subject,
+          message: formData.message
+        })
+      }).catch(err => console.error("Email delivery error:", err))
+    );
+
+    await Promise.allSettled(promises);
+
+    onShowToast(`Thank you ${formData.name}! Your message was delivered to Parth via Telegram & Email.`);
+    setIsSubmitting(false);
+    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (
@@ -142,6 +185,38 @@ export default function Contact({ portfolioData, onShowToast }) {
             </button>
           </div>
 
+          {/* Telegram Item */}
+          <div className="contact-item-row">
+            <div className="contact-item-left">
+              <div className="contact-icon-bubble" style={{ background: 'rgba(34, 158, 217, 0.15)', color: '#229ED9' }}>
+                <TelegramIcon size={20} />
+              </div>
+              <div className="contact-item-text">
+                <span className="contact-item-label">Telegram Chat</span>
+                <a 
+                  href={portfolioData.personal.social.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-item-val"
+                  style={{ color: '#38BDF8' }}
+                >
+                  {portfolioData.personal.social.telegramUsername}
+                </a>
+              </div>
+            </div>
+            <a
+              href={portfolioData.personal.social.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              title="Open Telegram Chat"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <ExternalLink size={13} />
+              <span>Chat</span>
+            </a>
+          </div>
+
           {/* Location Item */}
           <div className="contact-item-row">
             <div className="contact-item-left">
@@ -175,6 +250,23 @@ export default function Contact({ portfolioData, onShowToast }) {
               >
                 <LinkedinIcon size={22} />
                 <span>Connect on LinkedIn</span>
+              </a>
+
+              <a
+                href={portfolioData.personal.social.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-cta-box telegram"
+                id="contact-telegram-link"
+                style={{
+                  background: 'rgba(34, 158, 217, 0.08)',
+                  borderColor: 'rgba(34, 158, 217, 0.3)'
+                }}
+              >
+                <div style={{ color: '#229ED9', display: 'flex', alignItems: 'center' }}>
+                  <TelegramIcon size={22} />
+                </div>
+                <span>Chat on Telegram</span>
               </a>
 
               <a

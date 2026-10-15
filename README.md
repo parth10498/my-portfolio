@@ -28,7 +28,6 @@ Built with **React.js**, **Vite**, modern **Vanilla CSS design system**, and a f
   - Verified career narrative based on professional background
   - 4 Engineering Pillars: REST APIs, MySQL Query Optimization, RBAC & Security, AI-Assisted Acceleration
   - Core professional values & soft skills chips
-  - **Holy Heart Employee of the Year (2023)** award spotlight
   - Academic background (B.E. Computer Engineering GTU & Diploma UTU)
 
 - **Technical Skills & Tooling**:
@@ -38,7 +37,6 @@ Built with **React.js**, **Vite**, modern **Vanilla CSS design system**, and a f
 - **Work Experience (Interactive Timeline)**:
   - **Kode Creators** | Laravel Developer (04/2026 – Present, Vadodara)
   - **Netizens Technologies** | Software Engineer (01/2024 – 02/2026, Surat)
-  - **Codeverse Weenggs Solutions LLP** | PHP | Laravel Developer (05/2022 – 01/2024, Surat)
   - **Trainee - PHP & Laravel** (01/2022 – 05/2022, Surat)
   - Exact verified achievements, query tuning metrics, and tech badges
 

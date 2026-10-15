@@ -14,7 +14,7 @@ import {
   Activity,
   Code2
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
 
 export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
   const [copied, setCopied] = useState(false);
@@ -23,9 +23,8 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
 
   const laravelRoles = [
     "Laravel Backend Developer",
-    "REST API & Microservices Architect",
-    "MySQL & Database Query Optimizer",
-    "Enterprise RBAC Security Specialist"
+    "REST API & Database Architect",
+    "MySQL & Database Query Optimizer"
   ];
 
   const aiRoles = [
@@ -48,7 +47,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
     const payload = stackMode === 'laravel' ? {
       mode: "Core Laravel Engine",
       framework: "Laravel 11+ / PHP 8.x",
-      specialization: ["REST APIs", "RBAC Policies", "Eloquent ORM", "MySQL Indexing"],
+      specialization: ["REST APIs", "Razorpay / Stripe / Pine Labs", "IAP Recurring", "MySQL Indexing"],
       database_tuning: "Sub-50ms queries & normalized schemas",
       status: "Available for production backend roles"
     } : {
@@ -182,7 +181,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
             <p className="hero-bio">
               {stackMode === 'laravel' ? (
                 <>
-                  Specialized in building mission-critical <strong>REST APIs, SaaS platforms, and admin dashboards</strong> using Laravel, PHP, and MySQL. Deep focus on <strong>role-based access control (RBAC), database query optimization</strong>, and third-party payment gateways.
+                  Specialized in building mission-critical <strong>REST APIs, SaaS platforms, and admin dashboards</strong> using Laravel, PHP, and MySQL. Deep focus on <strong>database query optimization</strong> and payment integrations including <strong>Razorpay, Stripe, Pine Labs, and IAP recurring payments</strong>.
                 </>
               ) : (
                 <>
@@ -198,7 +197,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                 className="btn btn-primary"
                 id="hero-btn-projects"
               >
-                <span>View Interactive Bento</span>
+                <span>View Featured Projects</span>
                 <ArrowRight size={18} />
               </button>
 
@@ -230,6 +229,28 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                 id="hero-btn-instagram"
               >
                 <InstagramIcon size={20} />
+              </a>
+
+              <a
+                href={portfolioData.personal.social.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon-btn telegram"
+                title="Message on Telegram (@chaudhari_parth104)"
+                id="hero-btn-telegram"
+                style={{
+                  background: 'rgba(34, 158, 217, 0.1)',
+                  border: '1px solid rgba(34, 158, 217, 0.3)',
+                  color: '#229ED9',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '10px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'all var(--transition-fast)'
+                }}
+              >
+                <TelegramIcon size={20} />
               </a>
             </div>
 
@@ -312,7 +333,7 @@ export default function Hero({ portfolioData, onShowToast, onOpenPalette }) {
                       <span className="json-key">&#123;</span><br />
                       &nbsp;&nbsp;<span className="json-key">"mode"</span>: <span className="json-string">"Core Laravel Engine"</span>,<br />
                       &nbsp;&nbsp;<span className="json-key">"framework"</span>: <span className="json-string">"Laravel 11+ / PHP 8.x"</span>,<br />
-                      &nbsp;&nbsp;<span className="json-key">"specialization"</span>: [<span className="json-string">"REST APIs"</span>, <span className="json-string">"RBAC"</span>, <span className="json-string">"MySQL Indexing"</span>],<br />
+                      &nbsp;&nbsp;<span className="json-key">"specialization"</span>: [<span className="json-string">"REST APIs"</span>, <span className="json-string">"Razorpay/Stripe/PineLabs"</span>, <span className="json-string">"IAP Recurring"</span>],<br />
                       &nbsp;&nbsp;<span className="json-key">"database_tuning"</span>: <span className="json-string">"Sub-50ms queries & normalized schemas"</span>,<br />
                       &nbsp;&nbsp;<span className="json-key">"status"</span>: <span className="json-string">"Ready for Production"</span><br />
                       <span className="json-key">&#125;</span>

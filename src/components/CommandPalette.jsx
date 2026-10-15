@@ -88,15 +88,6 @@ export default function CommandPalette({ isOpen, onClose, portfolioData, onOpenR
         window.open(portfolioData.personal.social.instagram, '_blank');
         onClose(false);
       }
-    },
-    {
-      label: 'Launch Interactive API Explorer',
-      category: 'Navigation',
-      icon: <Terminal size={16} color="var(--accent-violet)" />,
-      run: () => {
-        document.getElementById('api-console')?.scrollIntoView({ behavior: 'smooth' });
-        onClose(false);
-      }
     }
   ];
 

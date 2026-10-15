@@ -15,7 +15,9 @@ export const portfolioData = {
     social: {
       linkedin: "https://www.linkedin.com/in/parth-chaudhari-88968a193/",
       instagram: "https://www.instagram.com/jony_chaudhari10/",
-      github: "https://github.com/parth-chaudhari" // editable fallback
+      telegram: "https://t.me/chaudhari_parth104",
+      telegramUsername: "@chaudhari_parth104",
+      github: "https://github.com/parth-chaudhari"
     }
   },
 
@@ -23,7 +25,7 @@ export const portfolioData = {
     { label: "Years Experience", value: "3+", detail: "Backend & REST APIs" },
     { label: "Core Framework", value: "Laravel", detail: "PHP, Livewire & Filament" },
     { label: "Database Tuning", value: "MySQL", detail: "Schema & Query Optimization" },
-    { label: "Award Won", value: "2023", detail: "Employee of the Year" }
+    { label: "Production Delivery", value: "SaaS", detail: "REST APIs & Dashboards" }
   ],
 
   workExperience: [
@@ -55,26 +57,11 @@ export const portfolioData = {
       achievements: [
         "Developed and maintained Laravel-based web applications with high performance standards.",
         "Designed normalized database schemas and aggressively optimized SQL queries for high-throughput traffic.",
-        "Integrated third-party APIs and payment gateways with secure transaction workflows.",
+        "Integrated third-party APIs and payment gateways (Razorpay, Stripe, Pine Labs, and IAP recurring payments) with secure transaction and webhook workflows.",
         "Contributed to scalable SaaS application development and multi-tenant architectures.",
         "Collaborated seamlessly with frontend teams for contract-first REST API integration."
       ],
-      technologies: ["Laravel", "PHP", "MySQL", "Payment Gateways", "SaaS Architecture", "RESTful APIs", "Git"]
-    },
-    {
-      id: "codeverse",
-      company: "Codeverse Weenggs Solutions LLP",
-      role: "PHP | Laravel Developer",
-      location: "Surat, Gujarat",
-      period: "05/2022 – 01/2024",
-      isCurrent: false,
-      description: "Engineered web applications and robust business logic, earning the prestigious Holy Heart Employee of the Year award in 2023.",
-      achievements: [
-        "Built and maintained mission-critical web applications using Laravel and MySQL.",
-        "Ensured high performance, security compliance, and minimal application downtime.",
-        "Received the prestigious 'Holy Heart Employee of the Year (2023)' award for exceptional technical contribution and reliability."
-      ],
-      technologies: ["Laravel", "PHP", "MySQL", "Bootstrap", "MVC Architecture", "Postman"]
+      technologies: ["Laravel", "PHP", "MySQL", "Razorpay", "Stripe", "Pine Labs", "IAP Purchases", "SaaS Architecture", "RESTful APIs", "Git"]
     },
     {
       id: "trainee",
@@ -150,18 +137,18 @@ export const portfolioData = {
       id: "ecommerce-backend",
       title: "E-Commerce Backend",
       category: "SaaS & FinTech",
-      shortDescription: "Developed backend features and admin panel for product and order management, integrated payment gateways, and architected role-based permissions.",
+      shortDescription: "Developed backend features and admin panel for product and order management, integrated payment gateways (Razorpay, Stripe, Pine Labs), and architected role-based permissions.",
       image: "/project_ecommerce.jpg",
-      tags: ["Laravel", "Payment Gateways", "MySQL", "Order Management", "RBAC"],
+      tags: ["Laravel", "Razorpay", "Stripe", "Pine Labs", "MySQL", "Order Management"],
       whatIDid: [
         "Developed backend features and admin panel for product and order management",
-        "Integrated third-party payment gateways (Stripe, PayPal, etc.)",
+        "Integrated payment gateways including Razorpay, Stripe, and Pine Labs with secure webhook verification",
         "Architected a scalable role-based permission system supporting multiple user roles and access levels"
       ],
       problem: "Coordinating multi-tier user permissions, order statuses, and reliable payment transaction processing.",
       solution: "Built unified order lifecycle services, integrated webhook payment processors with verification, and architected multi-level permissions.",
       architectureHighlights: [
-        "Payment Gateway Integration",
+        "Payment Gateways (Razorpay, Stripe, Pine Labs)",
         "Product & Order Management",
         "Multi-Tier Role Permissions"
       ]
@@ -170,20 +157,20 @@ export const portfolioData = {
       id: "dating-backend",
       title: "Dating Application Backend",
       category: "High Throughput & Real-Time",
-      shortDescription: "Developed profile handling, match logic, and secure notification systems, with optimized database queries for speed.",
+      shortDescription: "Developed profile handling, match logic, recurring payments in IAP purchase subscriptions, and secure notification systems.",
       image: "/project_dating.jpg",
-      tags: ["Laravel", "Match Logic", "Notifications", "MySQL", "Query Optimization"],
+      tags: ["Laravel", "IAP Recurring Payments", "Match Logic", "Notifications", "MySQL"],
       whatIDid: [
         "Developed user profile handling and verification logic",
         "Engineered intelligent user matching algorithms",
-        "Implemented secure real-time notification systems",
-        "Optimized database queries for improved performance and low latency"
+        "Integrated recurring payments in In-App Purchase (IAP) with subscription receipt validation",
+        "Implemented secure notification systems and optimized database queries for improved performance"
       ],
-      problem: "Delivering instantaneous matchmaking calculations and notifications while maintaining sub-second database response times.",
-      solution: "Implemented efficient relational indexing, streamlined match queries, and built lightweight notification dispatch triggers.",
+      problem: "Delivering instantaneous matchmaking calculations, seamless IAP recurring renewals, and low database latency.",
+      solution: "Implemented efficient relational indexing, streamlined match queries, and built lightweight notification dispatch triggers with subscription verification.",
       architectureHighlights: [
+        "IAP Recurring Payments & Subscriptions",
         "Profile Handling & Match Logic",
-        "Secure Notification Systems",
         "Database Query Optimization"
       ]
     }
@@ -211,7 +198,7 @@ export const portfolioData = {
     backendConcepts: [
       { name: "RESTful APIs", level: 96, highlight: "Resource routing, JSON standards, HTTP status codes" },
       { name: "Auth & RBAC", level: 94, highlight: "Role-Based Access Control, Sanctum, Policies & Gates" },
-      { name: "Payment Gateways", level: 90, highlight: "Stripe, PayPal, Webhooks, Idempotency" },
+      { name: "Payment Gateways & IAP", level: 94, highlight: "Razorpay, Stripe, Pine Labs, Recurring Payments in IAP Purchase, Webhooks" },
       { name: "MVC Architecture", level: 95, highlight: "Clean Separation of Concerns, Services & Repositories" }
     ],
     aiAssisted: [
@@ -253,14 +240,35 @@ export const portfolioData = {
     }
   ],
 
-  awards: [
-    {
-      title: "Holy Heart Employee of the Year",
-      year: "2023",
-      organization: "Codeverse Weenggs Solutions LLP",
-      description: "Recognized with the top annual honor for exceptional dedication, high performance in Laravel web application delivery, and consistent backend reliability."
-    }
-  ],
+  awards: [],
+
+  enduranceAndHobbies: {
+    title: "Beyond Code: Endurance & Sports",
+    subtitle: "High-discipline long-distance running, century cycling, and active outdoor pursuits.",
+    ultimateGoal: {
+      title: "Ironman Triathlon",
+      tagline: "The Ultimate Goal",
+      breakdown: "3.8 km Swim • 180 km Cycling • 42.2 km Marathon Run",
+      status: "In Progress"
+    },
+    runningMilestones: [
+      { distance: "5 KM", label: "5K Run", status: "completed" },
+      { distance: "10 KM", label: "10K Run", status: "completed" },
+      { distance: "15 KM", label: "15K Run", status: "completed" },
+      { distance: "21 KM", label: "Half Marathon", status: "completed" },
+      { distance: "42 KM", label: "Full Marathon", status: "in-progress" }
+    ],
+    cyclingMilestones: [
+      { distance: "50 KM", label: "50K Ride", status: "completed" },
+      { distance: "100 KM", label: "100K Century Ride", status: "completed" }
+    ],
+    sportsAndActivities: [
+      { name: "Trekking", tag: "Trails & Summits" },
+      { name: "Football", tag: "Team Play" },
+      { name: "Badminton", tag: "Racket Sport" },
+      { name: "Nightouts & Camping", tag: "Stargazing & Outdoors" }
+    ]
+  },
 
   apiEndpoints: [
     {
@@ -289,7 +297,7 @@ export const portfolioData = {
         competencies: {
           backend: ["Laravel", "PHP 8.x", "Livewire", "Filament", "FastAPI"],
           databases: ["MySQL", "Schema Design", "Query Indexing & Optimization"],
-          security: ["Role-Based Access Control (RBAC)", "Sanctum Auth", "Payment Gateways"],
+          security: ["Role-Based Access Control (RBAC)", "Sanctum Auth", "Payment Gateways (Razorpay, Stripe, Pine Labs, IAP)"],
           testing_tools: ["Postman", "Bruno", "Git", "VS Code"]
         }
       }
@@ -300,13 +308,11 @@ export const portfolioData = {
       description: "Retrieves verified employment track record",
       response: {
         status: 200,
-        total_companies: 3,
+        total_companies: 2,
         current_company: "Kode Creators (Laravel Developer, Vadodara)",
         past_companies: [
-          "Netizens Technologies (Software Engineer, Surat)",
-          "Codeverse Weenggs Solutions LLP (PHP | Laravel Developer, Surat)"
-        ],
-        notable_award: "Holy Heart Employee of the Year (2023)"
+          "Netizens Technologies (Software Engineer, Surat)"
+        ]
       }
     }
   ]

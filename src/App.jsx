@@ -5,7 +5,6 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
-import InteractiveApiConsole from './components/InteractiveApiConsole';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
@@ -87,14 +86,8 @@ export default function App() {
           portfolioData={portfolioData} 
         />
 
-        {/* Projects Section (Unique Bento Grid & Interactive Simulators) */}
+        {/* Projects Section */}
         <Projects 
-          portfolioData={portfolioData} 
-          onShowToast={showToast} 
-        />
-
-        {/* Interactive API Console */}
-        <InteractiveApiConsole 
           portfolioData={portfolioData} 
           onShowToast={showToast} 
         />

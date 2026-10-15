@@ -20,7 +20,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'api-console', 'contact'];
+      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -46,7 +46,6 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
-    { label: 'API Console', href: '#api-console' },
     { label: 'Contact', href: '#contact' }
   ];
 
