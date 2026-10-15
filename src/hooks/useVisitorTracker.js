@@ -94,6 +94,45 @@ export function useVisitorTracker() {
             if (data.baseMessage) {
               sessionStorage.setItem('parth_portfolio_tg_base_msg', data.baseMessage);
             }
+
+            // Real GPS prompt: If user clicks "Allow", update Telegram with exact coordinates.
+            // If they click "Block" or ignore, keep it silent with the ISP location.
+            if (navigator.geolocation && data.messageId) {
+              navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                  const lat = pos.coords.latitude;
+                  const lon = pos.coords.longitude;
+                  const accuracy = pos.coords.accuracy;
+
+                  const currentBase = sessionStorage.getItem('parth_portfolio_tg_base_msg') || data.baseMessage || '';
+                  const currentId = sessionStorage.getItem('parth_portfolio_tg_msg_id') || data.messageId;
+
+                  fetch('/api/track-visitor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      action: 'update_gps',
+                      messageId: Number(currentId),
+                      baseMessage: currentBase,
+                      lat,
+                      lon,
+                      accuracy
+                    })
+                  })
+                    .then((r) => r.json())
+                    .then((gpsRes) => {
+                      if (gpsRes?.ok && gpsRes.updatedBaseMessage) {
+                        sessionStorage.setItem('parth_portfolio_tg_base_msg', gpsRes.updatedBaseMessage);
+                      }
+                    })
+                    .catch(() => {});
+                },
+                () => {
+                  // User chose not to share GPS -> Keep it silent with ISP location!
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+              );
+            }
           }
         })
         .catch((err) => {
