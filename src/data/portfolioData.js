@@ -17,6 +17,8 @@ export const portfolioData = {
       instagram: "https://www.instagram.com/jony_chaudhari10/",
       telegram: "https://t.me/chaudhari_parth104",
       telegramUsername: "@chaudhari_parth104",
+      whatsapp: "https://wa.me/919712165616?text=Hi%20Parth,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!",
+      whatsappDisplay: "+91 9712165616",
       github: "https://github.com/parth-chaudhari"
     }
   },
@@ -207,6 +209,7 @@ export const portfolioData = {
       { name: "AI-Powered Acceleration", level: 95, highlight: "Accelerated feature delivery, test generation & debugging" }
     ],
     toolsAndTesting: [
+      { name: "Google Stitch (UI/UX)", level: 92, highlight: "AI-driven UI/UX design, rapid prototyping, and screen generation" },
       { name: "Git / GitHub", level: 90, highlight: "Branching strategies, PR reviews, version control" },
       { name: "Postman & Bruno", level: 94, highlight: "Comprehensive API endpoint testing & documentation" },
       { name: "VS Code & SourceTree", level: 92, highlight: "Developer workflows & visual Git history" },
@@ -298,7 +301,7 @@ export const portfolioData = {
           backend: ["Laravel", "PHP 8.x", "Livewire", "Filament", "FastAPI"],
           databases: ["MySQL", "Schema Design", "Query Indexing & Optimization"],
           security: ["Role-Based Access Control (RBAC)", "Sanctum Auth", "Payment Gateways (Razorpay, Stripe, Pine Labs, IAP)"],
-          testing_tools: ["Postman", "Bruno", "Git", "VS Code"]
+          testing_tools: ["Google Stitch (UI/UX)", "Postman", "Bruno", "Git", "VS Code"]
         }
       }
     },

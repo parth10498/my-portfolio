@@ -5,7 +5,7 @@ import {
   Heart,
   Code2
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './SocialIcons';
 
 export default function Footer({ portfolioData, onScrollTop }) {
   const currentYear = new Date().getFullYear();
@@ -59,6 +59,18 @@ export default function Footer({ portfolioData, onScrollTop }) {
               title="Follow on Instagram"
             >
               <InstagramIcon size={18} />
+            </a>
+
+            <a
+              href={portfolioData.personal.social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn whatsapp"
+              aria-label="WhatsApp"
+              title="Chat on WhatsApp (+91 9712165616)"
+              style={{ color: '#25D366' }}
+            >
+              <WhatsAppIcon size={18} />
             </a>
 
             <a

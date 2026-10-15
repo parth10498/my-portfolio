@@ -19,7 +19,7 @@ export default function Skills({ portfolioData }) {
     { id: 'databases', label: 'Databases & Query Tuning' },
     { id: 'backendConcepts', label: 'Backend Architecture' },
     { id: 'aiAssisted', label: 'AI-Assisted Development' },
-    { id: 'toolsAndTesting', label: 'Tools & Testing' }
+    { id: 'toolsAndTesting', label: 'Tools, UI/UX & Testing' }
   ];
 
   const { technicalSkills } = portfolioData;
@@ -57,7 +57,7 @@ export default function Skills({ portfolioData }) {
     },
     {
       id: 'toolsAndTesting',
-      title: 'Developer Tools & API Testing',
+      title: 'Developer Tools, UI/UX & Testing',
       icon: <Wrench size={20} color="#38BDF8" />,
       items: technicalSkills.toolsAndTesting
     }

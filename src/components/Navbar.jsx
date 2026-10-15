@@ -9,7 +9,7 @@ import {
   ExternalLink,
   Search
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './SocialIcons';
 
 export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette, portfolioData }) {
   const [scrolled, setScrolled] = useState(false);
@@ -20,7 +20,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
+      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'location', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -46,6 +46,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Mobility', href: '#location' },
     { label: 'Contact', href: '#contact' }
   ];
 
@@ -108,6 +109,18 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onOpenPalette
               title="Follow on Instagram"
             >
               <InstagramIcon size={18} />
+            </a>
+
+            <a
+              href={portfolioData.personal.social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-btn whatsapp"
+              aria-label="WhatsApp Direct Chat"
+              title="Chat on WhatsApp (+91 9712165616)"
+              style={{ color: '#25D366' }}
+            >
+              <WhatsAppIcon size={18} />
             </a>
 
             {/* Resume Button */}

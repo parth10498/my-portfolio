@@ -9,9 +9,10 @@ import {
   Phone, 
   Cpu, 
   Layers, 
-  Sparkles 
+  Sparkles,
+  Compass 
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 export default function CommandPalette({ isOpen, onClose, portfolioData, onOpenResume, onShowToast }) {
   const [query, setQuery] = useState('');
@@ -43,6 +44,15 @@ export default function CommandPalette({ isOpen, onClose, portfolioData, onOpenR
       }
     },
     {
+      label: 'View Target Hubs & Gujarat Tech Corridor (Map)',
+      category: 'Navigation',
+      icon: <Compass size={16} color="#06B6D4" />,
+      run: () => {
+        document.getElementById('location')?.scrollIntoView({ behavior: 'smooth' });
+        onClose(false);
+      }
+    },
+    {
       label: 'Open Curriculum Vitae (Resume)',
       category: 'Action',
       icon: <FileText size={16} color="var(--accent-laravel)" />,
@@ -68,6 +78,15 @@ export default function CommandPalette({ isOpen, onClose, portfolioData, onOpenR
       run: () => {
         navigator.clipboard.writeText(portfolioData.personal.phone);
         onShowToast(`Copied ${portfolioData.personal.phoneDisplay}`);
+        onClose(false);
+      }
+    },
+    {
+      label: 'Chat Directly on WhatsApp (+91 9712165616)',
+      category: 'Contact',
+      icon: <WhatsAppIcon size={16} color="#25D366" />,
+      run: () => {
+        window.open(portfolioData.personal.social.whatsapp, '_blank');
         onClose(false);
       }
     },

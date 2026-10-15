@@ -189,8 +189,8 @@ export default function ResumeModal({ portfolioData, onClose }) {
                 <span style={{ color: 'var(--text-secondary)' }}>Claude, Google Antigravity</span>
               </div>
               <div>
-                <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '2px' }}>Tools & Testing</strong>
-                <span style={{ color: 'var(--text-secondary)' }}>Git/GitHub, Postman, VS Code, SourceTree, Bruno</span>
+                <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '2px' }}>Tools & UI/UX</strong>
+                <span style={{ color: 'var(--text-secondary)' }}>Google Stitch (UI/UX), Git/GitHub, Postman, VS Code, SourceTree, Bruno</span>
               </div>
               <div>
                 <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '2px' }}>Backend Concepts</strong>

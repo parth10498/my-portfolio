@@ -10,7 +10,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
-import { LinkedinIcon, InstagramIcon, TelegramIcon } from './SocialIcons';
+import { LinkedinIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from './SocialIcons';
 
 export default function Contact({ portfolioData, onShowToast }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -222,6 +222,38 @@ export default function Contact({ portfolioData, onShowToast }) {
               className="btn btn-secondary btn-sm"
               title="Open Telegram Chat"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <ExternalLink size={13} />
+              <span>Chat</span>
+            </a>
+          </div>
+
+          {/* WhatsApp Direct Chat */}
+          <div className="contact-item-row">
+            <div className="contact-item-left">
+              <div className="contact-icon-bubble" style={{ background: 'rgba(37, 211, 102, 0.15)', color: '#25D366' }}>
+                <WhatsAppIcon size={20} />
+              </div>
+              <div className="contact-item-text">
+                <span className="contact-item-label">WhatsApp Direct Chat</span>
+                <a 
+                  href={portfolioData.personal.social.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-item-val"
+                  style={{ color: '#25D366', fontWeight: 600 }}
+                >
+                  {portfolioData.personal.social.whatsappDisplay || portfolioData.personal.phoneDisplay}
+                </a>
+              </div>
+            </div>
+            <a
+              href={portfolioData.personal.social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              title="Open WhatsApp Chat"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', borderColor: 'rgba(37, 211, 102, 0.4)', color: '#25D366' }}
             >
               <ExternalLink size={13} />
               <span>Chat</span>

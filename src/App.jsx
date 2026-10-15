@@ -5,6 +5,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import LocationMap from './components/LocationMap';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
@@ -12,6 +13,7 @@ import CommandPalette from './components/CommandPalette';
 import Toast from './components/Toast';
 import { portfolioData } from './data/portfolioData';
 import { ArrowUp } from 'lucide-react';
+import { WhatsAppIcon } from './components/SocialIcons';
 import './App.css';
 
 export default function App() {
@@ -92,6 +94,9 @@ export default function App() {
           onShowToast={showToast} 
         />
 
+        {/* Work Mobility & Gujarat Tech Corridor Map */}
+        <LocationMap />
+
         {/* Contact Section */}
         <Contact 
           portfolioData={portfolioData} 
@@ -133,6 +138,19 @@ export default function App() {
           <ArrowUp size={20} />
         </button>
       )}
+
+      {/* Floating Direct WhatsApp Quick-Chat Button */}
+      <a
+        href={portfolioData.personal.social.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-whatsapp-btn"
+        aria-label="Chat directly on WhatsApp"
+        title="Chat with Parth on WhatsApp (+91 9712165616)"
+      >
+        <span className="whatsapp-pulse" />
+        <WhatsAppIcon size={26} color="#FFFFFF" />
+      </a>
 
       {/* Toast Notification */}
       <Toast message={toastMessage} />
