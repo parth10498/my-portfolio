@@ -29,16 +29,83 @@ function parseDevice(ua = '') {
   return { os, browser, type };
 }
 
+function formatDuration(seconds = 0) {
+  if (seconds < 60) {
+    return `${seconds} sec${seconds === 1 ? '' : 's'}`;
+  }
+  const mins = Math.floor(seconds / 60);
+  const remSecs = seconds % 60;
+  if (mins < 60) {
+    return `${mins} min${mins === 1 ? '' : 's'} ${remSecs}s`;
+  }
+  const hours = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return `${hours}h ${remMins}m`;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  try {
-    const { referrer, screen, language, userAgent, isDev } = req.body || {};
+  const botToken = process.env.VITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '8166877186:AAEhdUHLFjeualthA1t9xVMvhd7LeYMAZBU';
+  const chatId = process.env.VITE_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '675436492';
 
-    const botToken = process.env.VITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '8166877186:AAEhdUHLFjeualthA1t9xVMvhd7LeYMAZBU';
-    const chatId = process.env.VITE_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '675436492';
+  try {
+    const body = req.body || {};
+    const { action } = body;
+
+    // ========================================================
+    // ACTION: UPDATE DURATION (In-place Telegram edit)
+    // ========================================================
+    if (action === 'update_duration') {
+      const { messageId, durationSeconds, baseMessage, isFinal } = body;
+
+      if (!messageId || !botToken || !chatId) {
+        return res.status(400).json({ ok: false, error: 'Missing messageId or telegram credentials' });
+      }
+
+      const durationStr = formatDuration(durationSeconds || 0);
+      let engagementTag = '';
+      if (durationSeconds >= 180) {
+        engagementTag = ' 🔥 <b>(High Engagement!)</b>';
+      } else if (durationSeconds >= 60) {
+        engagementTag = ' ⭐ <b>(Engaged)</b>';
+      }
+
+      const statusTag = isFinal ? '🏁' : '⏱️';
+      const durationLine = `\n${statusTag} <b>Time Spent:</b> <code>${durationStr}</code>${engagementTag}`;
+
+      // Update or append the duration line in baseMessage
+      let updatedText = baseMessage || '';
+      const marker = '\n⏱️ <b>Time Spent:</b>';
+      const markerIdx = updatedText.indexOf(marker);
+      if (markerIdx !== -1) {
+        updatedText = updatedText.substring(0, markerIdx) + durationLine;
+      } else {
+        updatedText += durationLine;
+      }
+
+      const editRes = await fetch(`https://api.telegram.org/bot${botToken}/editMessageText`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          message_id: messageId,
+          text: updatedText,
+          parse_mode: 'HTML'
+        }),
+        signal: AbortSignal.timeout(5000)
+      });
+
+      const editData = await editRes.json();
+      return res.status(200).json({ ok: true, edited: editData.ok === true });
+    }
+
+    // ========================================================
+    // ACTION: INITIAL VISITOR TRACKING
+    // ========================================================
+    const { referrer, screen, language, userAgent, isDev } = body;
 
     // 1. Determine client IP
     let clientIp = req.headers['x-forwarded-for'] || 
@@ -103,11 +170,11 @@ export default async function handler(req, res) {
       timeStyle: 'short'
     }).format(new Date());
 
-    // 6. Build Telegram Message
+    // 6. Build Initial Telegram Message with active duration placeholder
     const countDisplay = visitorCount ? `<b>#${visitorCount}</b>` : '<i>(Tracking...)</i>';
     const devTag = isDev ? ' <code>[TEST / DEV]</code>' : '';
 
-    const tgHtml = 
+    const baseMessage = 
       `👁️ <b>New Portfolio Visitor!</b>${devTag}\n\n` +
       `🔢 <b>Visitor Count:</b> ${countDisplay}\n` +
       `📍 <b>Location:</b> ${escapeHtml(geo.city)}, ${escapeHtml(geo.region)}, ${escapeHtml(geo.country)} ${geo.flag}\n` +
@@ -117,8 +184,12 @@ export default async function handler(req, res) {
       `🔗 <b>Referrer:</b> ${escapeHtml(referrer || 'Direct Visit')}\n` +
       `⏰ <b>Visited:</b> ${istTime} (IST)`;
 
+    const initialTgHtml = `${baseMessage}\n⏱️ <b>Time Spent:</b> 🟢 <i>Active now...</i>`;
+
     // 7. Dispatch to Telegram
     let telegramSent = false;
+    let messageId = null;
+
     if (botToken && chatId) {
       try {
         const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -126,13 +197,14 @@ export default async function handler(req, res) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             chat_id: chatId,
-            text: tgHtml,
+            text: initialTgHtml,
             parse_mode: 'HTML'
           }),
           signal: AbortSignal.timeout(5000)
         });
         const tgData = await tgRes.json();
         telegramSent = tgData.ok === true;
+        messageId = tgData.result?.message_id || null;
       } catch (err) {
         console.error('Telegram visitor notification error:', err.message);
       }
@@ -142,6 +214,8 @@ export default async function handler(req, res) {
       ok: true,
       visitorCount,
       telegramSent,
+      messageId,
+      baseMessage: initialTgHtml,
       location: {
         city: geo.city,
         country: geo.country,

@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 
 /**
- * Custom hook to track portfolio visitors and dispatch Telegram alerts.
- * Features session debouncing so refreshing does not trigger repeat notifications.
+ * Custom hook to track portfolio visitors and live-update Telegram message with session duration.
+ * Uses sessionStorage debouncing and navigator.sendBeacon/keepalive fetch for guaranteed exit delivery.
  */
 export function useVisitorTracker() {
   const [visitorCount, setVisitorCount] = useState(() => {
@@ -15,48 +15,120 @@ export function useVisitorTracker() {
   });
 
   useEffect(() => {
-    // Avoid double-logging in the same session
-    const hasBeenTracked = sessionStorage.getItem('parth_portfolio_session_tracked');
-    if (hasBeenTracked) {
-      return;
+    // 1. Initialize session start time if not already established
+    let sessionStart = sessionStorage.getItem('parth_portfolio_session_start');
+    if (!sessionStart) {
+      sessionStart = String(Date.now());
+      sessionStorage.setItem('parth_portfolio_session_start', sessionStart);
     }
 
-    const isLocal = 
-      window.location.hostname === 'localhost' || 
-      window.location.hostname === '127.0.0.1';
+    const sendDurationUpdate = (isFinal = false) => {
+      try {
+        const msgId = sessionStorage.getItem('parth_portfolio_tg_msg_id');
+        const baseMsg = sessionStorage.getItem('parth_portfolio_tg_base_msg');
+        const startTimestamp = sessionStorage.getItem('parth_portfolio_session_start');
+        if (!msgId || !startTimestamp) return;
 
-    const payload = {
-      referrer: document.referrer || 'Direct Visit',
-      screen: `${window.screen?.width || 0}x${window.screen?.height || 0}`,
-      language: navigator.language || 'en',
-      userAgent: navigator.userAgent || '',
-      isDev: isLocal
+        const durationSeconds = Math.round((Date.now() - Number(startTimestamp)) / 1000);
+        // Skip sub-4 second instant bounces
+        if (durationSeconds < 4) return;
+
+        const payload = JSON.stringify({
+          action: 'update_duration',
+          messageId: Number(msgId),
+          durationSeconds,
+          baseMessage: baseMsg || '',
+          isFinal
+        });
+
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon('/api/track-visitor', blob);
+        } else {
+          fetch('/api/track-visitor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch {
+        // Silently handle
+      }
     };
 
-    fetch('/api/track-visitor', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-        return res.json();
+    // 2. Initial Visit Dispatch (runs only once per session)
+    const hasBeenTracked = sessionStorage.getItem('parth_portfolio_session_tracked');
+    if (!hasBeenTracked) {
+      const isLocal = 
+        window.location.hostname === 'localhost' || 
+        window.location.hostname === '127.0.0.1';
+
+      const payload = {
+        referrer: document.referrer || 'Direct Visit',
+        screen: `${window.screen?.width || 0}x${window.screen?.height || 0}`,
+        language: navigator.language || 'en',
+        userAgent: navigator.userAgent || '',
+        isDev: isLocal
+      };
+
+      fetch('/api/track-visitor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       })
-      .then((data) => {
-        if (data?.ok) {
-          sessionStorage.setItem('parth_portfolio_session_tracked', 'true');
-          if (data.visitorCount) {
-            setVisitorCount(data.visitorCount);
-            sessionStorage.setItem('parth_portfolio_visitor_count', String(data.visitorCount));
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          if (data?.ok) {
+            sessionStorage.setItem('parth_portfolio_session_tracked', 'true');
+            if (data.visitorCount) {
+              setVisitorCount(data.visitorCount);
+              sessionStorage.setItem('parth_portfolio_visitor_count', String(data.visitorCount));
+            }
+            if (data.messageId) {
+              sessionStorage.setItem('parth_portfolio_tg_msg_id', String(data.messageId));
+            }
+            if (data.baseMessage) {
+              sessionStorage.setItem('parth_portfolio_tg_base_msg', data.baseMessage);
+            }
           }
-        }
-      })
-      .catch((err) => {
-        // Tracker runs quietly in background without interrupting UX
-        console.info('Visitor analytics standby:', err?.message || err);
-      });
+        })
+        .catch((err) => {
+          console.info('Visitor analytics standby:', err?.message || err);
+        });
+    }
+
+    // 3. Listeners for Tab Switching, Page Hide, and Exit
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        sendDurationUpdate(false);
+      }
+    };
+
+    const handlePageHide = () => {
+      sendDurationUpdate(true);
+    };
+
+    // 4. Milestone Heartbeat (updates Telegram in real-time at 30s intervals)
+    const heartbeatTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        sendDurationUpdate(false);
+      }
+    }, 30000);
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('beforeunload', handlePageHide);
+
+    return () => {
+      clearInterval(heartbeatTimer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('beforeunload', handlePageHide);
+    };
   }, []);
 
   return { visitorCount };
