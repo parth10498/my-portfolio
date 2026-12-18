@@ -99,3 +99,9 @@ All data is decoupled from presentation components and cleanly managed inside:
 src/data/portfolioData.js
 ```
 Whenever you add a new project, experience, skill, or achievement, simply edit that file and the entire site updates automatically!
+
+## Live demo
+
+[View the deployed portfolio](https://parth-portfolio-gilt-delta.vercel.app/)
+
+The developer API console is a simulated demonstration of API design, not a hosted production backend.
